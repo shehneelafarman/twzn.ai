@@ -3,29 +3,23 @@ import 'package:animated_emoji/emojis.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/controller/welness_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/models/mood_data.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/widgets/emoji_container.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/widgets/health_data_option.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/widgets/mood_chart.dart';
+import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 
 class WellnessScreen extends StatelessWidget {
-  const WellnessScreen({super.key});
+  WellnessScreen({super.key});
+
+  final HealthController healthController = Get.find();
+  final WellnessController wellnessController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    ///////////////////////////////////////////////////////////
-    ///////////////////////////////////////////////////////////
-    /////////////////Dummy data to show in chart///////////////
-    List<MoodData> last30DaysMood = List.generate(
-      30,
-      (index) => MoodData(
-        DateTime.now().subtract(Duration(days: 29 - index)),
-        1 + (index % 10),
-      ),
-    );
-    ///////////////////////////////////////////////////////////
-    ///////////////////////////////////////////////////////////
-
     String formattedDate = DateFormat('MMMM d, yyyy').format(DateTime.now());
     return Scaffold(
       backgroundColor: Colors.white,
@@ -62,17 +56,11 @@ class WellnessScreen extends StatelessWidget {
                       number: "1",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(
-                        AnimatedEmojis.slightlyFrowning,
-                        size: 40.w,
-                      ),
+                      emoji: AnimatedEmoji(AnimatedEmojis.slightlyFrowning, size: 40.w),
                       number: "3",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(
-                        AnimatedEmojis.slightlyHappy,
-                        size: 40.w,
-                      ),
+                      emoji: AnimatedEmoji(AnimatedEmojis.slightlyHappy, size: 40.w),
                       number: "5",
                     ),
                     EmojiContainer(
@@ -80,10 +68,7 @@ class WellnessScreen extends StatelessWidget {
                       number: "7",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(
-                        AnimatedEmojis.smileWithBigEyes,
-                        size: 40.w,
-                      ),
+                      emoji: AnimatedEmoji(AnimatedEmojis.smileWithBigEyes, size: 40.w),
                       number: "10",
                     ),
                   ],
@@ -115,20 +100,14 @@ class WellnessScreen extends StatelessWidget {
                   children: [
                     SizedBox(
                       height: 200.h,
-                      child: MoodChart(moodData: last30DaysMood),
+                      child: MoodChart(moodData: wellnessController.last30DaysMood),
                     ),
                     SizedBox(height: 10.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "Average Mood: 6.8",
-                          style: TextStyle(fontSize: 16.sp),
-                        ),
-                        Text(
-                          "Trend: Improving",
-                          style: TextStyle(fontSize: 16.sp),
-                        ),
+                        Text("Average Mood: 6.8", style: TextStyle(fontSize: 16.sp)),
+                        Text("Trend: Improving", style: TextStyle(fontSize: 16.sp)),
                       ],
                     ),
                   ],
@@ -150,88 +129,21 @@ class WellnessScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 20.w,
-                            horizontal: 12.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.blue.shade100,
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              FaIcon(
-                                FontAwesomeIcons.walking,
-                                size: 28,
-                                color: Colors.white,
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                children: [
-                                  Text(
-                                    "Steps",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(height: 5.h),
-                                  Text(
-                                    "8,432",
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                        child: healthDataOption(
+                          label: "Steps",
+                          healthValue: healthController.totalSteps.value.toString().obs,
+                          healthColor: Colors.blue.shade100,
+                          healthIcon: FontAwesomeIcons.walking,
                         ),
                       ),
+
                       SizedBox(width: 12.w),
                       Expanded(
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 20.w,
-                            horizontal: 12.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.green.shade100,
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              FaIcon(
-                                FontAwesomeIcons.fireFlameCurved,
-                                size: 28,
-                                color: Colors.white,
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                children: [
-                                  Text(
-                                    "Calories",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(height: 5.h),
-                                  Text(
-                                    "1,256",
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                        child: healthDataOption(
+                          label: "Calories",
+                          healthValue: healthController.totalActiveEnergyKcal.value.toString().obs,
+                          healthColor: Colors.green.shade100,
+                          healthIcon: FontAwesomeIcons.fireFlameCurved,
                         ),
                       ),
                     ],
@@ -243,88 +155,44 @@ class WellnessScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 20.w,
-                            horizontal: 12.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.orange.shade100,
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              FaIcon(
-                                FontAwesomeIcons.heartPulse,
-                                size: 28,
-                                color: Colors.white,
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                children: [
-                                  Text(
-                                    "Heart Rate",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(height: 5.h),
-                                  Text(
-                                    "72 bpm",
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                        child: healthDataOption(
+                          label: "Heart Rate",
+                          healthValue: healthController.latestHeartValue.value.toString().obs,
+                          healthColor: Colors.orange.shade100,
+                          healthIcon: FontAwesomeIcons.heartPulse,
                         ),
                       ),
+
                       SizedBox(width: 12.w),
                       Expanded(
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 20.w,
-                            horizontal: 12.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.purple.shade100,
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              FaIcon(
-                                FontAwesomeIcons.bed,
-                                size: 28,
-                                color: Colors.white,
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                children: [
-                                  Text(
-                                    "Sleep",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(height: 5.h),
-                                  Text(
-                                    "7h 45m",
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                        child: healthDataOption(
+                          label: "Sleep",
+                          healthValue: healthController.totalSleepMinutes.value.toString().obs,
+                          healthColor: Colors.purple.shade100,
+                          healthIcon: FontAwesomeIcons.bed,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: healthDataOption(
+                          label: "Distance",
+                          healthValue: healthController.totalDistanceInMeter.value.toString().obs,
+                          healthColor: Colors.blue.shade100,
+                          healthIcon: FontAwesomeIcons.walking,
+                        ),
+                      ),
+
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: healthDataOption(
+                          label: "Blood Oxygen",
+                          healthValue: healthController.latestBloodOxygen.value.toString().obs,
+                          healthColor: Colors.green.shade100,
+                          healthIcon: FontAwesomeIcons.fireFlameCurved,
                         ),
                       ),
                     ],

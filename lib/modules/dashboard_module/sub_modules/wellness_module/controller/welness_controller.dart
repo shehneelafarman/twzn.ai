@@ -1,0 +1,14 @@
+import 'package:get/get.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/models/mood_data.dart';
+
+class WellnessController extends GetxController {
+  ///////////////////////////////////////////////////////////
+  ///////////////////////////////////////////////////////////
+  /////////////////Dummy data to show in chart///////////////
+  List<MoodData> last30DaysMood = List.generate(
+    30,
+    (index) => MoodData(DateTime.now().subtract(Duration(days: 29 - index)), 1 + (index % 10)),
+  );
+  ///////////////////////////////////////////////////////////
+  ///////////////////////////////////////////////////////////
+}

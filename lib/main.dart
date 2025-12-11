@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'WatchApp Dashboard',
+          title: 'Mental Welness',
           initialBinding: InitialBinding(),     
           initialRoute: Routes.dashboard,        
           getPages: AppPages.pages, 

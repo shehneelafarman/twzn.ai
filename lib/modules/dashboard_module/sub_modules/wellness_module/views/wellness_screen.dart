@@ -79,7 +79,11 @@ class WellnessScreen extends StatelessWidget {
 
               Text(
                 "Mood Trends (Last 30 Days)",
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.grey.shade700,
+                ),
               ),
               SizedBox(height: 8.h),
               Container(
@@ -118,7 +122,11 @@ class WellnessScreen extends StatelessWidget {
 
               Text(
                 "Health Data",
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.grey.shade700,
+                ),
               ),
 
               SizedBox(height: 8.h),

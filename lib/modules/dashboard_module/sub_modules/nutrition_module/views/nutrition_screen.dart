@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/add_food_button.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/build_cards.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/static_icon_container.dart';
 
 class NutritionScreen extends StatelessWidget {
@@ -26,242 +28,346 @@ class NutritionScreen extends StatelessWidget {
         ),
       ),
 
-      body: Padding(
-        padding: EdgeInsets.all(16.w),
-        child: Column(
-          children: [
-            // Protein Container
-            Container(
-              padding: EdgeInsets.all(14.w),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 10,
-                    offset: Offset(0, 4),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Protein Container
+              Container(
+                padding: EdgeInsets.all(14.w),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.07),
+                      blurRadius: 10,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "PROTEIN",
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+
+                    SizedBox(height: 10.h),
+
+                    // Progress bar
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(20.r),
+                      child: Container(
+                        height: 45.h,
+                        decoration: BoxDecoration(color: Colors.green.shade100),
+                        child: Stack(
+                          children: [
+                            // Background visible on unfilled area
+                            Positioned.fill(
+                              child: LinearProgressIndicator(
+                                value: progress,
+                                minHeight: 45.h,
+                                backgroundColor: Colors.transparent,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Color(0xFF7ED957),
+                                ),
+                              ),
+                            ),
+
+                            // TEXTS INSIDE PROGRESS BAR
+                            Positioned.fill(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "${current.toInt()}g / ${goal.toInt()}g",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                    Text(
+                                      "${(progress * 100).toStringAsFixed(0)}%",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 8.h),
+
+                    // Motivation text
+                    Center(
+                      child: Text(
+                        "Keep going! 💪",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF7ED957),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 20.h),
+
+              Column(
+                children: [
+                  Row(
+                    children: [
+                      StaticIconContainer.build(
+                        icon: Icons.wb_sunny,
+                        gradient: LinearGradient(
+                          colors: [Colors.amber, Colors.orange],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        "BREAKFAST",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  AddFoodButton(
+                    onTap: () {
+                      print('Add Food clicked');
+                    },
                   ),
                 ],
               ),
-              child: Column(
+
+              SizedBox(height: 20.h),
+
+              Column(
+                children: [
+                  Row(
+                    children: [
+                      StaticIconContainer.build(
+                        icon: Icons.wb_sunny,
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.yellow.shade400,
+                            Colors.amber.shade500,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        "LUNCH",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  AddFoodButton(
+                    onTap: () {
+                      print('Add Food clicked');
+                    },
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 20.h),
+
+              Column(
+                children: [
+                  Row(
+                    children: [
+                      StaticIconContainer.build(
+                        icon: Icons.nights_stay,
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.indigo.shade400,
+                            Colors.purple.shade500,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        "DINNER",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  AddFoodButton(
+                    onTap: () {
+                      print('Add Food clicked');
+                    },
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 20.h),
+
+              Column(
+                children: [
+                  Row(
+                    children: [
+                      StaticIconContainer.build(
+                        icon: Icons.cookie,
+                        gradient: LinearGradient(
+                          colors: [Colors.pink.shade400, Colors.red.shade400],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        "SNACKS",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  AddFoodButton(
+                    onTap: () {
+                      print('Add Food clicked');
+                    },
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 15.h),
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Protein",
+                    "DAILY TOTALS",
                     style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.grey.shade700,
                     ),
                   ),
-
                   SizedBox(height: 10.h),
 
-                  // Progress bar
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Container(
-                      height: 45.h,
-                      decoration: BoxDecoration(color: Colors.green.shade100),
-                      child: Stack(
+                  Column(
+                    children: [
+                      // First Row
+                      Row(
                         children: [
-                          // Background visible on unfilled area
-                          Positioned.fill(
-                            child: LinearProgressIndicator(
-                              value: progress,
-                              minHeight: 45.h,
-                              backgroundColor: Colors.transparent,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Color(0xFF7ED957),
+                          Expanded(
+                            child: BuildCards(
+                              title: "CALORIES",
+                              data: "0",
+                              icon: Icons.local_fire_department,
+                              gradient: LinearGradient(
+                                colors: [Colors.orange, Colors.deepOrange],
                               ),
                             ),
                           ),
-
-                          // TEXTS INSIDE PROGRESS BAR
-                          Positioned.fill(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 12.w),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "${current.toInt()}g / ${goal.toInt()}g",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                  Text(
-                                    "${(progress * 100).toStringAsFixed(0)}%",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                ],
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: BuildCards(
+                              title: "PROTEIN",
+                              data: "0g",
+                              icon: FontAwesomeIcons.drumstickBite,
+                              gradient: LinearGradient(
+                                colors: [Color(0xFF60A5FA), Color(0xFF0891B2)],
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: BuildCards(
+                              title: "FAT",
+                              data: "0g",
+                              icon: Icons.opacity,
+                              gradient: LinearGradient(
+                                colors: [Color(0xFF22D3EE), Color(0xFF14B8A6)],
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ),
 
-                  SizedBox(height: 8.h),
+                      SizedBox(height: 10.h,),
 
-                  // Motivation text
-                  Center(
-                    child: Text(
-                      "Keep going! 💪",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF7ED957),
+                      // Second Row
+                      Row(
+                        children: [
+                          Expanded(
+                            child: BuildCards(
+                              title: "CARBS",
+                              data: "0g",
+                              icon: FontAwesomeIcons.cookie,
+                              gradient: LinearGradient(
+                                colors: [Colors.amber.shade400, Colors.yellow.shade500],
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: BuildCards(
+                              title: "WATER",
+                              data: "8/8",
+                              icon: FontAwesomeIcons.droplet,
+                              gradient: LinearGradient(
+                                colors: [Colors.blue.shade300, Colors.blue.shade500],
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: BuildCards(
+                              title: "MEALS",
+                              data: "0/4",
+                              icon: FontAwesomeIcons.utensils,
+                              gradient: LinearGradient(
+                                colors: [Colors.green.shade400, Colors.green.shade600],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    ],
                   ),
                 ],
               ),
-            ),
-
-            SizedBox(height: 20.h),
-
-            Column(
-              children: [
-                Row(
-                  children: [
-                    StaticIconContainer.build(
-                      icon: Icons.wb_sunny,
-                      gradient: LinearGradient(
-                        colors: [Colors.amber, Colors.orange],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      "BREAKFAST",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                AddFoodButton(
-                  onTap: () {
-                    print('Add Food clicked');
-                  },
-                ),
-              ],
-            ),
-
-            SizedBox(height: 20.h),
-
-            Column(
-              children: [
-                Row(
-                  children: [
-                    StaticIconContainer.build(
-                      icon: Icons.wb_sunny,
-                      gradient: LinearGradient(
-                        colors: [Colors.yellow.shade400, Colors.amber.shade500],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      "LUNCH",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                AddFoodButton(
-                  onTap: () {
-                    print('Add Food clicked');
-                  },
-                ),
-              ],
-            ),
-
-            SizedBox(height: 20.h),
-
-            Column(
-              children: [
-                Row(
-                  children: [
-                    StaticIconContainer.build(
-                      icon: Icons.nights_stay,
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.indigo.shade400,
-                          Colors.purple.shade500,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      "DINNER",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                AddFoodButton(
-                  onTap: () {
-                    print('Add Food clicked');
-                  },
-                ),
-              ],
-            ),
-
-            SizedBox(height: 20.h),
-
-            Column(
-              children: [
-                Row(
-                  children: [
-                    StaticIconContainer.build(
-                      icon: Icons.cookie,
-                      gradient: LinearGradient(
-                        colors: [Colors.pink.shade400, Colors.red.shade400],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      "SNACKS",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                AddFoodButton(
-                  onTap: () {
-                    print('Add Food clicked');
-                  },
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

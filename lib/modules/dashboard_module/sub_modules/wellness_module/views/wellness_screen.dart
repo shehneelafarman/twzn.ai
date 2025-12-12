@@ -138,7 +138,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Steps",
-                          healthValue: healthController.totalSteps.value.toString().obs,
+                          healthValue: healthController.totalSteps,
                           healthColor: Colors.blue.shade100,
                           healthIcon: FontAwesomeIcons.walking,
                         ),
@@ -148,7 +148,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Calories",
-                          healthValue: healthController.totalActiveEnergyKcal.value.toString().obs,
+                          healthValue: healthController.totalActiveEnergyKcal,
                           healthColor: Colors.green.shade100,
                           healthIcon: FontAwesomeIcons.fireFlameCurved,
                         ),
@@ -164,7 +164,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Heart Rate",
-                          healthValue: healthController.latestHeartValue.value.toString().obs,
+                          healthValue: healthController.latestHeartValue,
                           healthColor: Colors.orange.shade100,
                           healthIcon: FontAwesomeIcons.heartPulse,
                         ),
@@ -174,7 +174,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Sleep",
-                          healthValue: healthController.totalSleepMinutes.value.toString().obs,
+                          healthValue: healthController.totalSleepMinutes,
                           healthColor: Colors.purple.shade100,
                           healthIcon: FontAwesomeIcons.bed,
                         ),
@@ -187,7 +187,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Distance",
-                          healthValue: healthController.totalDistanceInMeter.value.toString().obs,
+                          healthValue: healthController.totalDistanceInMeter,
                           healthColor: Colors.blue.shade100,
                           healthIcon: FontAwesomeIcons.walking,
                         ),
@@ -197,7 +197,7 @@ class WellnessScreen extends StatelessWidget {
                       Expanded(
                         child: healthDataOption(
                           label: "Blood Oxygen",
-                          healthValue: healthController.latestBloodOxygen.value.toString().obs,
+                          healthValue: healthController.latestBloodOxygen,
                           healthColor: Colors.green.shade100,
                           healthIcon: FontAwesomeIcons.fireFlameCurved,
                         ),

@@ -11,6 +11,9 @@ import 'package:watchapp/modules/dashboard_module/views/widgets/dashboard_widget
 import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 import 'package:watchapp/modules/health_module/service/health_service.dart';
 
+// Import dialog methods
+import 'package:watchapp/modules/dashboard_module/views/widgets/dashboard_widgets.dart' show showHealthConnectDialog, showHealthKitEntitlementDialog;
+
 class DashboardController extends GetxController {
   var currentIndex = 2.obs;
 

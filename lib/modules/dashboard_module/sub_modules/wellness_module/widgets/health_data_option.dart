@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
-Widget healthDataOption({
+Widget healthDataOption<T extends num>({
   required String label,
-  required RxString healthValue,
+  required Rx<T> healthValue, // 👈 can be RxInt or RxDouble
   required Color healthColor,
   required IconData healthIcon,
 }) {
@@ -32,42 +32,30 @@ Widget healthDataOption({
               Text(
                 label,
                 maxLines: 2,
-
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, letterSpacing: -1),
               ),
               SizedBox(height: 5.h),
-              Obx(
-                () => Text(
-                  formatHealthValue(healthValue.value),
+              Obx(() {
+                final T v = healthValue.value; // 👈 reads RxInt/RxDouble
+                return Text(
+                  formatHealthNum(v),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-
                   style: TextStyle(fontSize: 26.sp, fontWeight: FontWeight.bold),
-                ),
-              ),
+                );
+              }),
             ],
           ),
         ),
-
-        // FaIcon(healthIcon, size: 28, color: Colors.white),
-        // SizedBox(width: 10.w),
       ],
     ),
   );
 }
 
-String formatHealthValue(String value) {
-  if (value.isEmpty) return '';
-
-  final parsed = double.tryParse(value);
-  if (parsed == null) return value; // fallback if it's not a number
-
-  // 1) format with 2 decimal places
-  String fixed = parsed.toStringAsFixed(2); // e.g.  "5.00", "5.10", "5.12"
-
-  // 2) remove trailing zeros and dot if not needed
-  fixed = fixed.replaceAll(RegExp(r'([.]*0+)$'), ''); // "5", "5.1", "5.12"
-
+String formatHealthNum(num value) {
+  final d = value.toDouble();
+  String fixed = d.toStringAsFixed(2); // 2 decimal places
+  fixed = fixed.replaceAll(RegExp(r'([.]*0+)$'), ''); // remove .00 / .10
   return fixed;
 }

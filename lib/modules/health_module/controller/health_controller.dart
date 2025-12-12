@@ -20,7 +20,7 @@ class HealthController extends GetxController {
 
   // VALUES
   RxnDouble avgHeartRate = RxnDouble(null);
-  RxnDouble latestHeartValue = RxnDouble(null);
+  RxDouble latestHeartValue = RxDouble(0.0);
 
   Future<void> requestAndroidRuntimePermissions() async {
     if (!Platform.isAndroid) return;

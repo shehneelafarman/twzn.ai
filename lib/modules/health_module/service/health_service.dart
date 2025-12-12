@@ -203,7 +203,7 @@ class HealthService {
         debugPrint(
           'HEALTH: No heart rate data points found. Available types: ${byType.keys.map((k) => k.toString()).join(", ")}',
         );
-        healthController.latestHeartValue.value = null;
+        healthController.latestHeartValue.value = 0.0;
         healthController.avgHeartRate.value = null;
       }
 
@@ -290,6 +290,12 @@ class HealthService {
       }
 
       healthController.workoutCount.value = workoutCount;
+
+      debugPrint('The latest heart rate: ${healthController.latestHeartValue.value}');
+      debugPrint('The latest Calories rate: ${healthController.totalActiveEnergyKcal.value}');
+      debugPrint('The latest sleep rate: ${healthController.totalSleepMinutes.value}');
+      debugPrint('The latest Steps rate: ${healthController.totalSteps.value}');
+      debugPrint('The latest heart rate: ${healthController.latestHeartValue.value}');
 
       return HealthSummary(
         avgHeartRate: healthController.latestHeartValue.value,

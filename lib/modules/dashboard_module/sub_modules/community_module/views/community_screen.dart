@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/community_module/widgets/post_container.dart';
 
 class CommunityScreen extends StatelessWidget {
   const CommunityScreen({super.key});
@@ -104,13 +105,6 @@ class CommunityScreen extends StatelessWidget {
           ),
         ),
 
-        // body: TabBarView(
-        //   children: [
-        //     Center(child: Text("All Posts", style: TextStyle(fontSize: 16.sp))),
-        //     Center(child: Text("Following Posts", style: TextStyle(fontSize: 16.sp))),
-        //     Center(child: Text("My Posts", style: TextStyle(fontSize: 16.sp))),
-        //   ],
-        // ),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.all(16.w),
@@ -233,36 +227,58 @@ class CommunityScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 12.h),
 
-              //   Column(
-              //     children: [
-              //       // ---------------------- POST 1 ----------------------
-              //       postContainer(
-              //         avatar: 'M',
-              //         name: 'Sara M.',
-              //         title: 'Managing nausea - tips?',
-              //         tags: '#SideEffects #Tips',
-              //         comments: '2',
-              //       ),
+                Column(
+                  children: [
+                    // ---------------------- POST 1 ----------------------
+                    postContainer(
+                      avatar: 'M',
+                      name: 'Sara M.',
+                      repliesCount: '24 replies',
+                      time: '2h ago',
+                      title: 'Managing nausea - tips?',
+                      tags: '#SideEffects #Tips',
+                      comments: '2',
+                    ),
 
-              //       // ---------------------- POST 2 ----------------------
-              //       postContainer(
-              //         avatar: 'A',
-              //         name: 'John D.',
-              //         title: 'Lost 25 lbs in 3 months!',
-              //         tags: '#Success #Motivation',
-              //         comments: '1',
-              //       ),
+                    // ---------------------- POST 2 ----------------------
+                    postContainer(
+                      avatar: 'A',
+                      name: 'John D.',
+                      repliesCount: '56 replies',
+                      time: '2h ago',
+                      title: 'Lost 25 lbs in 3 months!',
+                      tags: '#Success #Motivation',
+                      comments: '1',
+                    ),
 
-              //       // ---------------------- POST 3 ----------------------
-              //       postContainer(
-              //         avatar: 'S',
-              //         name: 'Maria G.',
-              //         title: 'High protein breakfast ideas?',
-              //         tags: '#Nutrition #Recipes',
-              //         comments: '1',
-              //       ),
-              //     ],
-              //   ),
+                    // ---------------------- POST 3 ----------------------
+                    postContainer(
+                      avatar: 'S',
+                      name: 'Maria G.',
+                      repliesCount: '18 replies',
+                      time: '1 day ago',
+                      title: 'High protein breakfast ideas?',
+                      tags: '#Nutrition #Recipes',
+                      comments: '1',
+                    ),
+                  ],
+                ),
+                Center(
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 139, 199, 248),
+                      elevation: 0,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                    ),
+                    child: Text('Load More', style: TextStyle(fontSize: 14.sp, color: Colors.white)),
+                  ),
+                ),
               ],
             ),
           ),
@@ -271,4 +287,3 @@ class CommunityScreen extends StatelessWidget {
     );
   }
 }
-

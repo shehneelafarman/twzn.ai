@@ -6,14 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/modules/dashboard_module/controller/dashboard_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/workouts_modules/views/workouts_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/views/nutrition_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/views/wellness_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/community_module/views/community_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/care_team_module/views/careteam_screen.dart';
 import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 import 'package:watchapp/modules/health_module/service/health_service.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});

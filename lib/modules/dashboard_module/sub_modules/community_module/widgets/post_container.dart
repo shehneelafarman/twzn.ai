@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 Widget postContainer({
   required String avatar,
   required String name,
+  required String repliesCount,
   required String time,
   required String title,
   required String tags,
@@ -20,6 +21,7 @@ Widget postContainer({
     padding: EdgeInsets.all(16.w),
     margin: EdgeInsets.only(bottom: 12.h),
     child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Avatar
         Container(
@@ -58,7 +60,6 @@ Widget postContainer({
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(width: 8.w),
                 ],
               ),
 
@@ -79,10 +80,19 @@ Widget postContainer({
                       horizontal: 8.w,
                       vertical: 2.h,
                     ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6.r),
+                    child: Row(
+                      children: [
+                        Text("$repliesCount • $time •", style: TextStyle(color: Colors.grey)),
+                        SizedBox(width: 6.w),
+                        Text(
+                          tags,
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            color: const Color.fromARGB(255, 139, 199, 248),
+                          ),
+                        ),
+                      ],
                     ),
-                    
                   ),
                 ],
               ),
@@ -92,9 +102,18 @@ Widget postContainer({
               // Actions
               Row(
                 children: [
-                  _actionButton(Icons.favorite_border, const Color.fromARGB(255, 131, 198, 253)),
-                  _actionButton(Icons.chat_bubble_outline, const Color.fromARGB(255, 131, 198, 253)),
-                  _actionButton(Icons.bookmark_border, const Color.fromARGB(255, 131, 198, 253)),
+                  _actionButton(
+                    Icons.favorite_border,
+                    const Color.fromARGB(255, 139, 199, 248),
+                  ),
+                  _actionButton(
+                    Icons.chat_bubble_outline,
+                    const Color.fromARGB(255, 139, 199, 248),
+                  ),
+                  _actionButton(
+                    Icons.bookmark_border,
+                    const Color.fromARGB(255, 139, 199, 248),
+                  ),
                 ],
               ),
             ],
@@ -109,6 +128,8 @@ Widget _actionButton(IconData icon, Color iconColor) {
   return Container(
     padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
     decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r)),
-    child: Icon(icon, size: 22.sp, color: iconColor),
+    child: Row(
+      children: [Icon(icon, size: 22.sp, color: iconColor)],
+    ),
   );
 }

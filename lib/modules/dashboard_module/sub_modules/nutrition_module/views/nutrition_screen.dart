@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/add_food_button.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/build_cards.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/static_icon_container.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/widgets/health_data_option.dart';
+import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 
 class NutritionScreen extends StatelessWidget {
-  const NutritionScreen({super.key});
+  final HealthController healthController = Get.find();
+   NutritionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +295,9 @@ class NutritionScreen extends StatelessWidget {
                           Expanded(
                             child: BuildCards(
                               title: "CALORIES",
-                              data: "0",
+                              data: 
+                              formatHealthNum(healthController.totalActiveEnergyKcal.value)
+                              ,
                               icon: Icons.local_fire_department,
                               gradient: LinearGradient(
                                 colors: [Colors.orange, Colors.deepOrange],
@@ -302,7 +308,8 @@ class NutritionScreen extends StatelessWidget {
                           Expanded(
                             child: BuildCards(
                               title: "PROTEIN",
-                              data: "0g",
+                              // data: "0g",
+                              data: formatHealthNum(healthController.totalActiveEnergyKcal.value),
                               icon: FontAwesomeIcons.drumstickBite,
                               gradient: LinearGradient(
                                 colors: [Color(0xFF60A5FA), Color(0xFF0891B2)],

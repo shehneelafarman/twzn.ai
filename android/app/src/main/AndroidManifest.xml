@@ -42,7 +42,7 @@
     </queries>
 
     <application
-        android:label="Tawazon"
+        android:label="Tawazon Ai"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

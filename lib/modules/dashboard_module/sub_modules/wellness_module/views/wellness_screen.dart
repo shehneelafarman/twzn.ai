@@ -28,7 +28,7 @@ class WellnessScreen extends StatelessWidget {
         title: Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            'Mental Wellness',
+            'Tawazon.AI',
             style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
           ),
         ),

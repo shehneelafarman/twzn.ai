@@ -267,7 +267,7 @@ class CommunityScreen extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 139, 199, 248),
+                      backgroundColor: const Color.fromARGB(255, 84, 175, 250),
                       elevation: 0,
                       padding: EdgeInsets.symmetric(
                         horizontal: 24.w,

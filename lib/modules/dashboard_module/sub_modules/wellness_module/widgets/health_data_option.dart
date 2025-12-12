@@ -5,14 +5,17 @@ import 'package:get/get.dart';
 
 Widget healthDataOption<T extends num>({
   required String label,
-  required Rx<T> healthValue, // 👈 can be RxInt or RxDouble
-  required Color healthColor,
+  required Rx<T> healthValue,
+  Gradient? healthGradient,           // ← gradient support
   required IconData healthIcon,
 }) {
   return Container(
     height: Get.height * 0.16,
     padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 12.w),
-    decoration: BoxDecoration(color: healthColor, borderRadius: BorderRadius.circular(12.r)),
+    decoration: BoxDecoration(           // used if gradient is null
+      gradient: healthGradient,       // overrides color when provided
+      borderRadius: BorderRadius.circular(12.r),
+    ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -33,16 +36,25 @@ Widget healthDataOption<T extends num>({
                 label,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, letterSpacing: -1),
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: -1,
+                  color: Colors.white,
+                ),
               ),
               SizedBox(height: 5.h),
               Obx(() {
-                final T v = healthValue.value; // 👈 reads RxInt/RxDouble
+                final T v = healthValue.value;
                 return Text(
                   formatHealthNum(v),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 26.sp, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 26.sp,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 );
               }),
             ],
@@ -55,7 +67,7 @@ Widget healthDataOption<T extends num>({
 
 String formatHealthNum(num value) {
   final d = value.toDouble();
-  String fixed = d.toStringAsFixed(2); // 2 decimal places
-  fixed = fixed.replaceAll(RegExp(r'([.]*0+)$'), ''); // remove .00 / .10
+  String fixed = d.toStringAsFixed(2);
+  fixed = fixed.replaceAll(RegExp(r'([.]*0+)$'), '');
   return fixed;
 }

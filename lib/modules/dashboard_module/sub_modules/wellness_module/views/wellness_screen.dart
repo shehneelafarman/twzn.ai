@@ -55,11 +55,17 @@ class WellnessScreen extends StatelessWidget {
                       number: "1",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(AnimatedEmojis.slightlyFrowning, size: 40.w),
+                      emoji: AnimatedEmoji(
+                        AnimatedEmojis.slightlyFrowning,
+                        size: 40.w,
+                      ),
                       number: "3",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(AnimatedEmojis.slightlyHappy, size: 40.w),
+                      emoji: AnimatedEmoji(
+                        AnimatedEmojis.slightlyHappy,
+                        size: 40.w,
+                      ),
                       number: "5",
                     ),
                     EmojiContainer(
@@ -67,7 +73,10 @@ class WellnessScreen extends StatelessWidget {
                       number: "7",
                     ),
                     EmojiContainer(
-                      emoji: AnimatedEmoji(AnimatedEmojis.smileWithBigEyes, size: 40.w),
+                      emoji: AnimatedEmoji(
+                        AnimatedEmojis.smileWithBigEyes,
+                        size: 40.w,
+                      ),
                       number: "10",
                     ),
                   ],
@@ -103,14 +112,20 @@ class WellnessScreen extends StatelessWidget {
                   children: [
                     SizedBox(
                       height: 200.h,
-                      child: MoodChart(moodData: wellnessController.last30DaysMood),
+                      child: MoodChart(),
                     ),
                     SizedBox(height: 10.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Average Mood: 6.8", style: TextStyle(fontSize: 16.sp)),
-                        Text("Trend: Improving", style: TextStyle(fontSize: 16.sp)),
+                        Text(
+                          "Average Mood: 6.8",
+                          style: TextStyle(fontSize: 16.sp),
+                        ),
+                        Text(
+                          "Trend: Improving",
+                          style: TextStyle(fontSize: 16.sp),
+                        ),
                       ],
                     ),
                   ],
@@ -139,7 +154,11 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Steps",
                           healthValue: healthController.totalSteps,
-                          healthColor: Colors.blue.shade100,
+                          healthGradient: const LinearGradient(
+                            colors: [Color(0xFFC084FC), Color(0xFF9333EA)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
                           healthIcon: FontAwesomeIcons.walking,
                         ),
                       ),
@@ -149,7 +168,11 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Calories",
                           healthValue: healthController.totalActiveEnergyKcal,
-                          healthColor: Colors.green.shade100,
+                          healthGradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFFFB923C), Color(0xFFEA580C)],
+                          ),
                           healthIcon: FontAwesomeIcons.fireFlameCurved,
                         ),
                       ),
@@ -165,7 +188,11 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Heart Rate",
                           healthValue: healthController.latestHeartValue,
-                          healthColor: Colors.orange.shade100,
+                          healthGradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFFF472B6), Color(0xFFE11D48)],
+                          ),
                           healthIcon: FontAwesomeIcons.heartPulse,
                         ),
                       ),
@@ -175,7 +202,11 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Sleep",
                           healthValue: healthController.totalSleepMinutes,
-                          healthColor: Colors.purple.shade100,
+                          healthGradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFF60A5FA), Color(0xFF2563EB)],
+                          ),
                           healthIcon: FontAwesomeIcons.bed,
                         ),
                       ),
@@ -188,8 +219,12 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Distance",
                           healthValue: healthController.totalDistanceInMeter,
-                          healthColor: Colors.blue.shade100,
-                          healthIcon: FontAwesomeIcons.walking,
+                          healthGradient: const LinearGradient(
+                            colors: [Color(0xFF34D399), Color(0xFF0D9488)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          healthIcon: Icons.directions_run,
                         ),
                       ),
 
@@ -198,8 +233,12 @@ class WellnessScreen extends StatelessWidget {
                         child: healthDataOption(
                           label: "Blood Oxygen",
                           healthValue: healthController.latestBloodOxygen,
-                          healthColor: Colors.green.shade100,
-                          healthIcon: FontAwesomeIcons.fireFlameCurved,
+                          healthGradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFFF87171), Color(0xFFDC2626)],
+                          ),
+                          healthIcon: FontAwesomeIcons.droplet,
                         ),
                       ),
                     ],

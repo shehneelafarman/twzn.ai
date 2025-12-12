@@ -80,9 +80,9 @@ Widget postContainer({
                       horizontal: 8.w,
                       vertical: 2.h,
                     ),
-                    child: Row(
+                    child: Wrap(
                       children: [
-                        Text("$repliesCount • $time •", style: TextStyle(color: Colors.grey)),
+                        Text("$repliesCount • $time •", style: TextStyle(color: Colors.grey),),
                         SizedBox(width: 6.w),
                         Text(
                           tags,

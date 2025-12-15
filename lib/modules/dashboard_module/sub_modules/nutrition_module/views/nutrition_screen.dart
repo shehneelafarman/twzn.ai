@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/add_food_button.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/add_food_dialogue.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/build_cards.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/widgets/static_icon_container.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/widgets/health_data_option.dart';
@@ -10,7 +11,7 @@ import 'package:watchapp/modules/health_module/controller/health_controller.dart
 
 class NutritionScreen extends StatelessWidget {
   final HealthController healthController = Get.find();
-   NutritionScreen({super.key});
+  NutritionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +163,10 @@ class NutritionScreen extends StatelessWidget {
                   SizedBox(height: 10.h),
                   AddFoodButton(
                     onTap: () {
-                      print('Add Food clicked');
+                      Get.dialog(
+                        const AddFoodDialog(),
+                        barrierDismissible: false,
+                      );
                     },
                   ),
                 ],
@@ -198,7 +202,10 @@ class NutritionScreen extends StatelessWidget {
                   SizedBox(height: 10.h),
                   AddFoodButton(
                     onTap: () {
-                      print('Add Food clicked');
+                      Get.dialog(
+                        const AddFoodDialog(),
+                        barrierDismissible: false,
+                      );
                     },
                   ),
                 ],
@@ -234,7 +241,10 @@ class NutritionScreen extends StatelessWidget {
                   SizedBox(height: 10.h),
                   AddFoodButton(
                     onTap: () {
-                      print('Add Food clicked');
+                      Get.dialog(
+                        const AddFoodDialog(),
+                        barrierDismissible: false,
+                      );
                     },
                   ),
                 ],
@@ -267,7 +277,10 @@ class NutritionScreen extends StatelessWidget {
                   SizedBox(height: 10.h),
                   AddFoodButton(
                     onTap: () {
-                      print('Add Food clicked');
+                      Get.dialog(
+                        const AddFoodDialog(),
+                        barrierDismissible: false,
+                      );
                     },
                   ),
                 ],
@@ -295,9 +308,9 @@ class NutritionScreen extends StatelessWidget {
                           Expanded(
                             child: BuildCards(
                               title: "CALORIES",
-                              data: 
-                              formatHealthNum(healthController.totalActiveEnergyKcal.value)
-                              ,
+                              data: formatHealthNum(
+                                healthController.totalActiveEnergyKcal.value,
+                              ),
                               icon: Icons.local_fire_department,
                               gradient: LinearGradient(
                                 colors: [Colors.orange, Colors.deepOrange],
@@ -309,7 +322,9 @@ class NutritionScreen extends StatelessWidget {
                             child: BuildCards(
                               title: "PROTEIN",
                               // data: "0g",
-                              data: formatHealthNum(healthController.totalActiveEnergyKcal.value),
+                              data: formatHealthNum(
+                                healthController.totalActiveEnergyKcal.value,
+                              ),
                               icon: FontAwesomeIcons.drumstickBite,
                               gradient: LinearGradient(
                                 colors: [Color(0xFF60A5FA), Color(0xFF0891B2)],
@@ -330,7 +345,7 @@ class NutritionScreen extends StatelessWidget {
                         ],
                       ),
 
-                      SizedBox(height: 10.h,),
+                      SizedBox(height: 10.h),
 
                       // Second Row
                       Row(
@@ -341,7 +356,10 @@ class NutritionScreen extends StatelessWidget {
                               data: "0g",
                               icon: FontAwesomeIcons.cookie,
                               gradient: LinearGradient(
-                                colors: [Colors.amber.shade400, Colors.yellow.shade500],
+                                colors: [
+                                  Colors.amber.shade400,
+                                  Colors.yellow.shade500,
+                                ],
                               ),
                             ),
                           ),
@@ -352,7 +370,10 @@ class NutritionScreen extends StatelessWidget {
                               data: "8/8",
                               icon: FontAwesomeIcons.droplet,
                               gradient: LinearGradient(
-                                colors: [Colors.blue.shade300, Colors.blue.shade500],
+                                colors: [
+                                  Colors.blue.shade300,
+                                  Colors.blue.shade500,
+                                ],
                               ),
                             ),
                           ),
@@ -363,7 +384,10 @@ class NutritionScreen extends StatelessWidget {
                               data: "0/4",
                               icon: FontAwesomeIcons.utensils,
                               gradient: LinearGradient(
-                                colors: [Colors.green.shade400, Colors.green.shade600],
+                                colors: [
+                                  Colors.green.shade400,
+                                  Colors.green.shade600,
+                                ],
                               ),
                             ),
                           ),

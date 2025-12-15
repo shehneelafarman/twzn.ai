@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/controllers/nutrition_controller.dart';
 
 class AddFoodDialog extends StatelessWidget {
-  const AddFoodDialog({super.key});
+  AddFoodDialog({super.key});
+
+  final TextEditingController nameCtrl = TextEditingController();
+  final TextEditingController proteinCtrl = TextEditingController();
+  final RxString mealType = 'Breakfast'.obs;
+  final List<String> mealTypes = const ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+  final NutritionController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +46,7 @@ class AddFoodDialog extends StatelessWidget {
 
               /// Food Name
               _buildLabel("Food Name"),
-              _buildInput(hint: "e.g., Greek Yogurt"),
+              _buildInput(hint: "e.g., Greek Yogurt", controller: nameCtrl),
 
               SizedBox(height: 12.h),
 
@@ -68,7 +74,7 @@ class AddFoodDialog extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _buildLabel("Protein (g)"),
-                        _buildInput(type: TextInputType.number),
+                        _buildInput(type: TextInputType.number, controller: proteinCtrl),
                       ],
                     ),
                   ),
@@ -104,6 +110,27 @@ class AddFoodDialog extends StatelessWidget {
 
               SizedBox(height: 20.h),
 
+              /// Meal type selector
+              SizedBox(height: 12.h),
+              _buildLabel("Meal Type"),
+              Obx(() {
+                return DropdownButtonFormField<String>(
+                  value: mealType.value,
+                  items: mealTypes
+                      .map((m) => DropdownMenuItem(value: m, child: Text(m)))
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) mealType.value = v;
+                  },
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+                  ),
+                );
+              }),
+
+              SizedBox(height: 20.h),
+
               /// Add Food Button
               SizedBox(
                 width: double.infinity,
@@ -115,8 +142,14 @@ class AddFoodDialog extends StatelessWidget {
                     ),
                     padding: EdgeInsets.zero,
                   ),
-                  onPressed: () {
-                    // TODO: handle save
+                  onPressed: () async {
+                    final protein = double.tryParse(proteinCtrl.text.trim()) ?? 0;
+                    final name = nameCtrl.text.trim().isEmpty ? 'Meal' : nameCtrl.text.trim();
+                    await controller.addMeal(
+                      mealType: mealType.value,
+                      name: name,
+                      protein: protein,
+                    );
                     Get.back();
                   },
                   child: Ink(
@@ -158,35 +191,26 @@ class AddFoodDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildInput({String? hint, TextInputType type = TextInputType.text}) {
+  Widget _buildInput({String? hint, TextInputType type = TextInputType.text, TextEditingController? controller}) {
     return TextField(
+      controller: controller,
       keyboardType: type,
       style: TextStyle(fontSize: 14.sp),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(color: Colors.grey.shade600),
         isDense: true,
-
-        // 🔹 Adjust height here
         contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-
-        // 🔹 Grey background
         filled: true,
         fillColor: Colors.grey.shade200,
-
-        // 🔹 Thin border (normal)
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.r),
           borderSide: BorderSide(color: Colors.grey.shade400, width: 0.6),
         ),
-
-        // 🔹 Enabled state
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.r),
           borderSide: BorderSide(color: Colors.grey.shade400, width: 0.6),
         ),
-
-        // 🔹 Focused state
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.r),
           borderSide: BorderSide(color: Colors.grey.shade600, width: 0.8),

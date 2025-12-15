@@ -17,8 +17,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final DashboardController dashboardController =
-      Get.find<DashboardController>();
+  final DashboardController dashboardController = Get.find<DashboardController>();
   final service = HealthService();
   final HealthController healthController = Get.find();
 
@@ -29,9 +28,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await service.fetchTodaySummary();
-      healthController.timer = Timer.periodic(const Duration(minutes: 2), (
-        timer,
-      ) async {
+      healthController.timer = Timer.periodic(const Duration(seconds: 10), (timer) async {
         // Only fetch if permissions are likely granted (avoid spam)
         try {
           await service.fetchTodaySummary();
@@ -46,8 +43,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Obx(() {
       return Scaffold(
-        body:
-            dashboardController.screens[dashboardController.currentIndex.value],
+        body: dashboardController.screens[dashboardController.currentIndex.value],
         bottomNavigationBar: BottomNavigationBar(
           backgroundColor: Colors.white,
           currentIndex: dashboardController.currentIndex.value,
@@ -58,26 +54,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           unselectedLabelStyle: TextStyle(fontSize: 13.sp),
           type: BottomNavigationBarType.fixed,
           items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.fitness_center),
-              label: "Workouts",
-            ),
-            BottomNavigationBarItem(
-              icon: FaIcon(FontAwesomeIcons.appleWhole),
-              label: "Nutrition",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.self_improvement),
-              label: "Wellness",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group),
-              label: "Community",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.medical_services),
-              label: "Care Team",
-            ),
+            BottomNavigationBarItem(icon: Icon(Icons.fitness_center), label: "Workouts"),
+            BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.appleWhole), label: "Nutrition"),
+            BottomNavigationBarItem(icon: Icon(Icons.self_improvement), label: "Wellness"),
+            BottomNavigationBarItem(icon: Icon(Icons.group), label: "Community"),
+            BottomNavigationBarItem(icon: Icon(Icons.medical_services), label: "Care Team"),
           ],
         ),
       );

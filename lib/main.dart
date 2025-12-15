@@ -5,31 +5,33 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:watchapp/core/bindings/initial_binding.dart';
 import 'package:watchapp/core/routes/routes.dart';
+import 'package:flutter/widgets.dart';
+
+import 'dart:ui';
 
 void main() {
-  // Error handling for release builds
-  FlutterError.onError = (FlutterErrorDetails details) {
-    FlutterError.presentError(details);
-    if (kReleaseMode) {
-      // In release mode, log to crash reporting service
-      debugPrint('Flutter Error: ${details.exception}');
-    }
-  };
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
 
-  // Handle async errors
-  PlatformDispatcher.instance.onError = (error, stack) {
-    debugPrint('Platform Error: $error');
-    return true;
-  };
+    FlutterError.onError = (FlutterErrorDetails details) {
+      FlutterError.presentError(details);
+      if (kReleaseMode) {
+        debugPrint('Flutter Error: ${details.exception}');
+      }
+    };
 
-  // Run the app with error zone
-  runZonedGuarded(() {
+    PlatformDispatcher.instance.onError = (error, stack) {
+      debugPrint('Platform Error: $error');
+      return true;
+    };
+
     runApp(const MyApp());
   }, (error, stack) {
     debugPrint('Zone Error: $error');
     debugPrint('Stack: $stack');
   });
 }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -43,7 +45,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Tawazon',
+          title: 'TWZN.AI',
           initialBinding: InitialBinding(),
           initialRoute: Routes.dashboard,
           getPages: AppPages.pages,

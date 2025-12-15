@@ -28,7 +28,7 @@ class WellnessScreen extends StatelessWidget {
         title: Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            'Tawazon.AI',
+            'TWZN.AI',
             style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
           ),
         ),
@@ -53,6 +53,45 @@ class WellnessScreen extends StatelessWidget {
                     EmojiContainer(
                       emoji: AnimatedEmoji(AnimatedEmojis.sad, size: 40.w),
                       number: "1",
+                      onTap: () {
+                        wellnessController.recordMood(1);
+
+                        Get.showSnackbar(
+                          GetSnackBar(
+                            messageText: Text(
+                              "You are very sad",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            titleText: Text(
+                              "Mood recorded",
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            duration: Duration(seconds: 1),
+                            backgroundColor: Colors.transparent,
+                            snackPosition: SnackPosition.TOP,
+                            margin: EdgeInsets.all(10.w),
+                            borderRadius: 10.r,
+                            borderColor: Colors.grey.shade300,
+                            borderWidth: 1.w,
+                            padding: EdgeInsets.all(10.w),
+                            boxShadows: [
+                              BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 10.r,
+                                offset: Offset(0, 10.h),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                     EmojiContainer(
                       emoji: AnimatedEmoji(
@@ -60,17 +99,135 @@ class WellnessScreen extends StatelessWidget {
                         size: 40.w,
                       ),
                       number: "3",
+                      onTap: () {
+                        wellnessController.recordMood(3);
+
+                        Get.showSnackbar(
+                          GetSnackBar(
+                            messageText: Text(
+                             "You feel a bit sad",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            titleText: Text(
+                              "Mood recorded",
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            duration: Duration(seconds: 1),
+                            backgroundColor: Colors.transparent,
+                            snackPosition: SnackPosition.TOP,
+                            margin: EdgeInsets.all(10.w),
+                            borderRadius: 10.r,
+                            borderColor: Colors.grey.shade300,
+                            borderWidth: 1.w,
+                            padding: EdgeInsets.all(10.w),
+                            boxShadows: [
+                              BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 10.r,
+                                offset: Offset(0, 10.h),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
+
                     EmojiContainer(
                       emoji: AnimatedEmoji(
                         AnimatedEmojis.slightlyHappy,
                         size: 40.w,
                       ),
                       number: "5",
+                      onTap: () {
+                        wellnessController.recordMood(5);
+
+                        Get.showSnackbar(
+                          GetSnackBar(
+                            messageText: Text(
+                             "You are feeling neutral",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            titleText: Text(
+                              "Mood recorded",
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            duration: Duration(seconds: 1),
+                            backgroundColor: Colors.transparent,
+                            snackPosition: SnackPosition.TOP,
+                            margin: EdgeInsets.all(10.w),
+                            borderRadius: 10.r,
+                            borderColor: Colors.grey.shade300,
+                            borderWidth: 1.w,
+                            padding: EdgeInsets.all(10.w),
+                            boxShadows: [
+                              BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 10.r,
+                                offset: Offset(0, 10.h),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                     EmojiContainer(
                       emoji: AnimatedEmoji(AnimatedEmojis.blush, size: 40.w),
                       number: "7",
+                      onTap: () {
+                        wellnessController.recordMood(7);
+
+                        Get.showSnackbar(
+                          GetSnackBar(
+                            messageText: Text(
+                             "You looks happy",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            titleText: Text(
+                              "Mood recorded",
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            duration: Duration(seconds: 1),
+                            backgroundColor: Colors.transparent,
+                            snackPosition: SnackPosition.TOP,
+                            margin: EdgeInsets.all(10.w),
+                            borderRadius: 10.r,
+                            borderColor: Colors.grey.shade300,
+                            borderWidth: 1.w,
+                            padding: EdgeInsets.all(10.w),
+                            boxShadows: [
+                              BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 10.r,
+                                offset: Offset(0, 10.h),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                     EmojiContainer(
                       emoji: AnimatedEmoji(
@@ -78,6 +235,47 @@ class WellnessScreen extends StatelessWidget {
                         size: 40.w,
                       ),
                       number: "10",
+                      onTap: () {
+                        wellnessController.recordMood(10);
+
+                        Get.showSnackbar(
+                          GetSnackBar(
+                            // title: "Mood recorded",
+                            // message: "You are feeling happy",
+                            messageText: Text(
+                              "You are feeling happy",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            titleText: Text(
+                              "Mood recorded",
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            duration: Duration(seconds: 1),
+                            backgroundColor: Colors.transparent,
+                            snackPosition: SnackPosition.TOP,
+                            margin: EdgeInsets.all(10.w),
+                            borderRadius: 10.r,
+                            borderColor: Colors.grey.shade300,
+                            borderWidth: 1.w,
+                            padding: EdgeInsets.all(10.w),
+                            boxShadows: [
+                              BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 10.r,
+                                offset: Offset(0, 10.h),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -110,24 +308,25 @@ class WellnessScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(
-                      height: 200.h,
-                      child: MoodChart(),
-                    ),
+                    SizedBox(height: 200.h, child: MoodChart()),
                     SizedBox(height: 10.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Average Mood: 6.8",
-                          style: TextStyle(fontSize: 16.sp),
-                        ),
-                        Text(
-                          "Trend: Improving",
-                          style: TextStyle(fontSize: 16.sp),
-                        ),
-                      ],
-                    ),
+                    Obx(() {
+                      final avg = wellnessController.averageMood;
+                      final trend = wellnessController.trendLabel;
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Average Mood: ${avg.toStringAsFixed(1)}",
+                            style: TextStyle(fontSize: 16.sp),
+                          ),
+                          Text(
+                            "Trend: $trend",
+                            style: TextStyle(fontSize: 16.sp),
+                          ),
+                        ],
+                      );
+                    }),
                   ],
                 ),
               ),

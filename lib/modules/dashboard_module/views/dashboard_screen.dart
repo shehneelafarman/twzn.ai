@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/modules/dashboard_module/controller/dashboard_controller.dart';
 import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 import 'package:watchapp/modules/health_module/service/health_service.dart';
@@ -45,20 +44,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return Scaffold(
         body: dashboardController.screens[dashboardController.currentIndex.value],
         bottomNavigationBar: BottomNavigationBar(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.grey[800],
           currentIndex: dashboardController.currentIndex.value,
           onTap: dashboardController.changeTab,
-          selectedItemColor: Colors.blue,
+          selectedItemColor: AppColors.lightPrimary,
           unselectedItemColor: Colors.grey,
-          selectedLabelStyle: TextStyle(fontSize: 13.sp),
-          unselectedLabelStyle: TextStyle(fontSize: 13.sp),
+          selectedLabelStyle: TextStyle(fontSize: 10.sp),
+          unselectedLabelStyle: TextStyle(fontSize: 10.sp),
           type: BottomNavigationBarType.fixed,
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.fitness_center), label: "Workouts"),
-            BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.appleWhole), label: "Nutrition"),
-            BottomNavigationBarItem(icon: Icon(Icons.self_improvement), label: "Wellness"),
-            BottomNavigationBarItem(icon: Icon(Icons.group), label: "Community"),
-            BottomNavigationBarItem(icon: Icon(Icons.medical_services), label: "Care Team"),
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Today"),
+            BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Health"),
+            BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Coach"),
+            BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: "Reports"),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
           ],
         ),
       );

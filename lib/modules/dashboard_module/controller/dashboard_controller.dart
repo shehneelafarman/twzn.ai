@@ -1,12 +1,11 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/care_team_module/views/careteam_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/community_module/views/community_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/nutrition_module/views/nutrition_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/wellness_module/views/wellness_screen.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/workouts_modules/views/workouts_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/profile_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/reports_module/views/reports_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/health_metrics_module/views/health_metrics_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/coach_module/views/coach_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/home_screen.dart';
 import 'package:watchapp/modules/dashboard_module/views/widgets/dashboard_widgets.dart';
 import 'package:watchapp/modules/health_module/controller/health_controller.dart';
 import 'package:watchapp/modules/health_module/service/health_service.dart';
@@ -15,7 +14,7 @@ import 'package:watchapp/modules/health_module/service/health_service.dart';
 import 'package:watchapp/modules/dashboard_module/views/widgets/dashboard_widgets.dart' show showHealthConnectDialog, showHealthKitEntitlementDialog;
 
 class DashboardController extends GetxController {
-  var currentIndex = 2.obs;
+  var currentIndex = 0.obs;
 
   void changeTab(int index) {
     currentIndex.value = index;
@@ -23,11 +22,11 @@ class DashboardController extends GetxController {
 
   // all pages
   final List<Widget> screens = [
-    WorkoutsScreen(),
-    NutritionScreen(),
-    WellnessScreen(),
-    CommunityScreen(),
-    CareTeamScreen(),
+    HomeScreen(),
+    HealthMetricsScreen(),
+    CoachScreen(),
+    ReportsScreen(),
+    ProfileScreen(),
   ];
 
   //   health initialization

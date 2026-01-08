@@ -12,6 +12,7 @@ class AiFitnessCoachScreen extends StatelessWidget {
   AiFitnessCoachScreen({super.key});
   final ThemeController themeController = Get.find();
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

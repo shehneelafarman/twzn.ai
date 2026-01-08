@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/ai_fitness_coach_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/medication_tracking_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/mood_tracker_screen.dart';
@@ -17,6 +18,7 @@ class HomeScreen extends StatelessWidget {
 
   final ThemeController themeController = Get.find();
   final ReportController reportController = Get.find();
+  final AuthController authCtrl = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +52,20 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const Spacer(),
-                  CircleAvatar(
-                    radius: 28.r,
-                    backgroundColor: AppColors.lightPrimary,
-                    child: Text(
-                      'U',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.bold,
+                  Obx(
+                    () => CircleAvatar(
+                      radius: 28.r,
+                      backgroundColor: AppColors.lightPrimary,
+                      child: Text(
+                        // reactive first letter of username
+                        authCtrl.userModel.value?.name.isNotEmpty == true
+                            ? authCtrl.userModel.value!.name[0].toUpperCase()
+                            : 'U',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),

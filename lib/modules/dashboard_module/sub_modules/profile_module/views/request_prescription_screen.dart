@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/request_prescription_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_request_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/input_field_widget.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/titled_container_widget.dart';
 
@@ -10,6 +12,7 @@ class RequestPrescriptionScreen extends StatelessWidget {
   RequestPrescriptionScreen({super.key});
 
   final ThemeController themeController = Get.find<ThemeController>();
+  final RequestPrescriptionController prescriptionCtrl = Get.find();
 
   // === Medication Information Controllers ===
   final TextEditingController medicationNameCtrl = TextEditingController();
@@ -224,9 +227,32 @@ class RequestPrescriptionScreen extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {
-                    // Access all field values here
-                    // medicationNameCtrl.text, dosageCtrl.text, doctorNameCtrl.text, etc.
+                    if (medicationNameCtrl.text.isEmpty ||
+                        dosageCtrl.text.isEmpty ||
+                        doctorNameCtrl.text.isEmpty) {
+                      Get.snackbar(
+                        'Required Fields',
+                        'Please fill all required fields',
+                        snackPosition: SnackPosition.BOTTOM,
+                      );
+                      return;
+                    }
+
+                    final model = PrescriptionRequestModel(
+                      medicationName: medicationNameCtrl.text.trim(),
+                      dosage: dosageCtrl.text.trim(),
+                      quantity: quantityCtrl.text.trim(),
+                      refills: refillsCtrl.text.trim(),
+                      doctorName: doctorNameCtrl.text.trim(),
+                      pharmacyName: pharmacyNameCtrl.text.trim(),
+                      pharmacyPhone: pharmacyPhoneCtrl.text.trim(),
+                      pharmacyAddress: pharmacyAddressCtrl.text.trim(),
+                      additionalNotes: additionalNotesCtrl.text.trim(),
+                    );
+
+                    prescriptionCtrl.submitPrescriptionRequest(model);
                   },
+
                   child: Text(
                     'Submit Request',
                     style: AppTextStyles.caption.copyWith(

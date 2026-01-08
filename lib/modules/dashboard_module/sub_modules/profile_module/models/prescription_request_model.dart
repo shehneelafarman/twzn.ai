@@ -16,6 +16,10 @@ class PrescriptionRequestModel {
   // === Additional Notes ===
   String additionalNotes;
 
+  // === Timestamp ===
+  String createdDate; // format: YYYY-MM-DD
+  String createdTime; // format: HH:mm:ss
+
   PrescriptionRequestModel({
     required this.medicationName,
     required this.dosage,
@@ -26,7 +30,21 @@ class PrescriptionRequestModel {
     required this.pharmacyPhone,
     required this.pharmacyAddress,
     required this.additionalNotes,
-  });
+    String? createdDate,
+    String? createdTime,
+  })  : createdDate = createdDate ?? _getCurrentDate(),
+        createdTime = createdTime ?? _getCurrentTime();
+
+  // === Helper methods to get current date/time ===
+  static String _getCurrentDate() {
+    final now = DateTime.now();
+    return "${now.year.toString().padLeft(4,'0')}-${now.month.toString().padLeft(2,'0')}-${now.day.toString().padLeft(2,'0')}";
+  }
+
+  static String _getCurrentTime() {
+    final now = DateTime.now();
+    return "${now.hour.toString().padLeft(2,'0')}:${now.minute.toString().padLeft(2,'0')}:${now.second.toString().padLeft(2,'0')}";
+  }
 
   // === Convert model to Map (for database or JSON storage) ===
   Map<String, dynamic> toMap() {
@@ -40,6 +58,8 @@ class PrescriptionRequestModel {
       'pharmacyPhone': pharmacyPhone,
       'pharmacyAddress': pharmacyAddress,
       'additionalNotes': additionalNotes,
+      'createdDate': createdDate,
+      'createdTime': createdTime,
     };
   }
 
@@ -55,6 +75,8 @@ class PrescriptionRequestModel {
       pharmacyPhone: map['pharmacyPhone'] ?? '',
       pharmacyAddress: map['pharmacyAddress'] ?? '',
       additionalNotes: map['additionalNotes'] ?? '',
+      createdDate: map['createdDate'],
+      createdTime: map['createdTime'],
     );
   }
 

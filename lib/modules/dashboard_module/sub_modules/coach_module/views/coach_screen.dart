@@ -2,14 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/coach_module/controllers/coach_chat_controller.dart';
 
 class CoachScreen extends StatelessWidget {
   CoachScreen({super.key});
 
   final ThemeController themeController = Get.find();
   final TextEditingController inputController = TextEditingController();
+  final CoachChatController chatController = Get.find();
+  final AuthController authCtrl = Get.find();
 
   final List<String> cardTitles = [
     "Insights",
@@ -129,56 +134,110 @@ class CoachScreen extends StatelessWidget {
                   bottom: 116.h, // space for bottom input
                 ),
                 sliver: SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 6.h),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          FontAwesomeIcons.robot,
-                          color: themeController.primary,
-                        ),
-                        SizedBox(width: 15.w),
-                        // Dummy received message
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                constraints: BoxConstraints(maxWidth: 300.w),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w,
-                                  vertical: 12.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade300,
-                                  borderRadius: BorderRadius.only(
-                                    bottomLeft: Radius.circular(16.r),
-                                    topRight: Radius.circular(16.r),
-                                    bottomRight: Radius.circular(16.r),
+                  child: Obx(() {
+                    final user = authCtrl.userModel.value;
+                    // Get first letter for avatar
+                    String avatarLetter = 'U';
+
+                    if (user != null) {
+                      if (user.name.isNotEmpty) {
+                        avatarLetter = user.name[0].toUpperCase();
+                      }
+                    }
+                    return Column(
+                      children: chatController.messages.map((message) {
+                        final isUser = message.role == 'user';
+
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 12.h),
+                          child: Align(
+                            alignment: isUser
+                                ? Alignment.centerRight
+                                : Alignment.centerLeft,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min, // Important
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (!isUser)
+                                  Icon(
+                                    FontAwesomeIcons.robot,
+                                    color: AppColors.darkPrimary,
                                   ),
+                                if (!isUser) SizedBox(width: 10.w),
+
+                                // Message bubble
+                                Column(
+                                  crossAxisAlignment: isUser
+                                      ? CrossAxisAlignment.end
+                                      : CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      constraints: BoxConstraints(
+                                        maxWidth: 290.w,
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16.w,
+                                        vertical: 12.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isUser
+                                            ? AppColors.darkPrimary.withOpacity(
+                                                0.9,
+                                              )
+                                            : Colors.grey.shade300,
+                                        borderRadius: BorderRadius.only(
+                                          bottomLeft: Radius.circular(16.r),
+                                          bottomRight: Radius.circular(16.r),
+                                          topLeft: Radius.circular(
+                                            isUser ? 16.r : 0,
+                                          ),
+                                          topRight: Radius.circular(
+                                            isUser ? 0 : 16.r,
+                                          ),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        message.content,
+                                        style: TextStyle(
+                                          color: isUser
+                                              ? Colors.white
+                                              : Colors.black87,
+                                          fontSize: 14.sp,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    Text(
+                                      "${message.createdAt.hour}:${message.createdAt.minute.toString().padLeft(2, '0')}",
+                                      style: TextStyle(
+                                        fontSize: 10.sp,
+                                        color: AppColors.darkTextSecondary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                child: Text(
-                                  "Good Morning! I see you've maintained 85% medication adherence. Let's keep that momentum going!",
-                                  style: AppTextStyles.caption.copyWith(
-                                    color: Colors.black,
+
+                                if (isUser) SizedBox(width: 10.w),
+                                if (isUser)
+                                  CircleAvatar(
+                                    radius: 20.r,
+                                    backgroundColor: AppColors.darkTextSecondary,
+                                    child: Text(
+                                      avatarLetter,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        // fontSize: 10.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.only(left: 10.w),
-                                child: Text(
-                                  "11:07 AM",
-                                  style: TextStyle(fontSize: 10.sp, color: Colors.grey,),
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
+                        );
+                      }).toList(),
+                    );
+                  }),
                 ),
               ),
             ],
@@ -244,9 +303,12 @@ class CoachScreen extends StatelessWidget {
 
                   /// Send button
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      chatController.sendUserMessage(inputController.text);
+                      inputController.clear();
+                    },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: themeController.primary,
+                      backgroundColor: AppColors.darkPrimary,
                       padding: EdgeInsets.symmetric(
                         horizontal: 18.w,
                         vertical: 14.h,

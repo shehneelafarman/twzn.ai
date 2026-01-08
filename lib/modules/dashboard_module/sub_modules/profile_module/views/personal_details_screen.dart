@@ -3,13 +3,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/personal_details_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/personal_details_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/input_field_widget.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/personal_details_widget.dart';
 
 class PersonalDetailsScreen extends StatelessWidget {
   PersonalDetailsScreen({super.key});
 
-  final ThemeController themeController = Get.find<ThemeController>();
+  final ThemeController themeController = Get.find();
+  final PersonalDetailsController personalDetailCtrl = Get.find();
 
   // === Basic Information Controllers ===
   final TextEditingController firstNameCtrl = TextEditingController();
@@ -210,9 +213,43 @@ class PersonalDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      // You can now access values like:
-                      // firstNameCtrl.text, lastNameCtrl.text, etc.
+                      // optional: validate required fields
+                      if (firstNameCtrl.text.isEmpty ||
+                          lastNameCtrl.text.isEmpty ||
+                          dobCtrl.text.isEmpty ||
+                          emailCtrl.text.isEmpty ||
+                          phoneCtrl.text.isEmpty ||
+                          insuranceProviderCtrl.text.isEmpty ||
+                          policyNumberCtrl.text.isEmpty ||
+                          contactNameCtrl.text.isEmpty ||
+                          relationshipCtrl.text.isEmpty) {
+                        Get.snackbar(
+                          'Required Fields',
+                          'Please fill all required fields',
+                          snackPosition: SnackPosition.BOTTOM,
+                        );
+                        return;
+                      }
+
+                      final model = PersonalDetailsModel(
+                        firstName: firstNameCtrl.text.trim(),
+                        lastName: lastNameCtrl.text.trim(),
+                        dob: dobCtrl.text.trim(),
+                        email: emailCtrl.text.trim(),
+                        phone: phoneCtrl.text.trim(),
+                        insuranceProvider: insuranceProviderCtrl.text.trim(),
+                        policyNumber: policyNumberCtrl.text.trim(),
+                        groupNumber: groupNumberCtrl.text.trim(),
+                        memberId: memberIdCtrl.text.trim(),
+                        effectiveDate: effectiveDateCtrl.text.trim(),
+                        contactName: contactNameCtrl.text.trim(),
+                        relationship: relationshipCtrl.text.trim(),
+                        contactPhone: contactPhoneCtrl.text.trim(),
+                      );
+
+                      personalDetailCtrl.savePersonalDetails(model);
                     },
+
                     child: Text(
                       'Save Details',
                       style: AppTextStyles.caption.copyWith(

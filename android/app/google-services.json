@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "901439891290",
+    "project_id": "tawazan-ai-61efb",
+    "storage_bucket": "tawazan-ai-61efb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901439891290:android:7579614d403b841bc63563",
+        "android_client_info": {
+          "package_name": "com.mental.welness"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA29zbgxI2RhtlEVmf91d_IeST-fQ6B3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901439891290:android:9235d8ff65d766bbc63563",
+        "android_client_info": {
+          "package_name": "com.tawazon.ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA29zbgxI2RhtlEVmf91d_IeST-fQ6B3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

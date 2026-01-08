@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/profile_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/device_sync_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/notifications_screen.dart';
@@ -18,6 +19,7 @@ class ProfileScreen extends StatelessWidget {
   // Controllers
   final ThemeController themeController = Get.find();
   final ProfileController profileController = Get.find();
+  final AuthController authCtrl = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -70,58 +72,81 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CircleAvatar(
-                        radius: 36.r,
-                        backgroundColor: AppColors.lightPrimary,
-                        child: Text(
-                          'U',
+                  child: Obx(() {
+                    // Use AuthController's userModel
+                    final user = authCtrl.userModel.value;
+
+                    // Get first letter for avatar
+                    String avatarLetter = 'U';
+                    String nameText = 'User';
+                    String emailText = 'user@example.com';
+
+                    if (user != null) {
+                      if (user.name.isNotEmpty) {
+                        avatarLetter = user.name[0].toUpperCase();
+                        nameText = user.name;
+                      }
+                      if (user.email.isNotEmpty) {
+                        emailText = user.email;
+                      }
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        CircleAvatar(
+                          radius: 36.r,
+                          backgroundColor: AppColors.lightPrimary,
+                          child: Text(
+                            avatarLetter,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 14.h),
+                        Text(
+                          nameText,
                           style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 20.sp,
+                            fontWeight: FontWeight.w500,
+                            color: themeController.text,
                           ),
                         ),
-                      ),
-                      SizedBox(height: 14.h),
-                      Text(
-                        'User',
-                        style: TextStyle(
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.w500,
+                        Text(
+                          emailText,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: themeController.textSecondary,
+                          ),
+                        ),
+                        SizedBox(height: 12.h),
+                        Divider(
                           color: themeController.text,
+                          thickness: 1,
+                          indent: 10.w,
+                          endIndent: 10.w,
                         ),
-                      ),
-                      Text(
-                        'user@example.com',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          color: themeController.textSecondary,
+                        SizedBox(height: 12.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            ProfileDataWidget(text: "45", subText: "Days"),
+                            ProfileDataWidget(
+                              text: "-5.2kg",
+                              subText: "Progress",
+                            ),
+                            ProfileDataWidget(
+                              text: "92%",
+                              subText: "Adherence",
+                            ),
+                          ],
                         ),
-                      ),
-                      SizedBox(height: 12.h),
-                      Divider(
-                        color: themeController.text,
-                        thickness: 1,
-                        indent: 10.w,
-                        endIndent: 10.w,
-                      ),
-                      SizedBox(height: 12.h),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          ProfileDataWidget(text: "45", subText: "Days"),
-                          ProfileDataWidget(
-                            text: "-5.2kg",
-                            subText: "Progress",
-                          ),
-                          ProfileDataWidget(text: "92%", subText: "Adherence"),
-                        ],
-                      ),
-                    ],
-                  ),
+                      ],
+                    );
+                  }),
                 ),
 
                 SizedBox(height: 24.h),
@@ -235,17 +260,23 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          authCtrl.logout();
+                        },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red.withOpacity(0.1),
+                          backgroundColor: AppColors.error.withOpacity(0.1),
                           minimumSize: Size(double.infinity, 55.h),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8.r),
                           ),
+                          elevation: 0,
                         ),
                         child: Text(
                           'Logout',
-                          style: TextStyle(fontSize: 14.sp, color: Colors.red),
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            color: AppColors.error,
+                          ),
                         ),
                       ),
                       SizedBox(height: 22.h),

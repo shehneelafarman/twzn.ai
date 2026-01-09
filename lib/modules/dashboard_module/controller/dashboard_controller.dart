@@ -22,8 +22,8 @@ class DashboardController extends GetxController {
     currentIndex.value = index;
   }
 
-  // all pages
-   List<Widget> screens = [
+  // all pages - lazy loaded to avoid circular dependency
+  List<Widget> get screens => [
     HomeScreen(),
     HealthMetricsScreen(),
     CoachScreen(),

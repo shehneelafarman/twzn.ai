@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
   final ThemeController themeController = Get.find();
   // final ReportController reportController = Get.find();
   final AuthController authCtrl = Get.find();
-  final DashboardController dashboardCtrl = Get.find();
+  final DashboardController dashboardCtrl = Get.find<DashboardController>();
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
-                      dashboardCtrl.currentIndex.value = 2; 
+                      dashboardCtrl.currentIndex.value = 2;
                     },
                     child: Obx(
                       () => CircleAvatar(

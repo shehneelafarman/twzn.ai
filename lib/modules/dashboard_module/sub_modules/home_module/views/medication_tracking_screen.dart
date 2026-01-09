@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
@@ -17,17 +18,51 @@ class MedicationTrackingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: themeController.background,
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(100.h), // taller AppBar for subtitle
-        child: AppBar(
-          backgroundColor: themeController.background,
-          automaticallyImplyLeading: false,
-          elevation: 0,
-          toolbarHeight: 100.h, // ensures content has enough vertical space
-          titleSpacing: 16.w,
-          title: Padding(
-            padding: EdgeInsets.only(top: 16.h, bottom: 8.h), // breathing space
-            child: Column(
+      
+        // App bar
+      appBar: AppBar(
+        backgroundColor: themeController.background,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 100.h, // increase AppBar height
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(height: 10.h),
+            TextButton(
+              onPressed: () {
+                Get.back();
+              },
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.arrow_back, color: themeController.primary),
+                  SizedBox(width: 4.w),
+                  Text(
+                    'Back',
+                    style: AppTextStyles.body.copyWith(
+                      color: themeController.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      // body section
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+               Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -46,16 +81,6 @@ class MedicationTrackingScreen extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(vertical: 25.h, horizontal: 12.w),

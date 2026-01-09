@@ -213,7 +213,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      // optional: validate required fields
+                      // validate required fields
                       if (firstNameCtrl.text.isEmpty ||
                           lastNameCtrl.text.isEmpty ||
                           dobCtrl.text.isEmpty ||

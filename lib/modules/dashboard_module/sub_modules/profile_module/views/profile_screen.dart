@@ -5,7 +5,6 @@ import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/profile_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/device_sync_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/notifications_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/custom_listTile_widget.dart';
@@ -18,7 +17,6 @@ class ProfileScreen extends StatelessWidget {
 
   // Controllers
   final ThemeController themeController = Get.find();
-  final ProfileController profileController = Get.find();
   final AuthController authCtrl = Get.find();
 
   @override

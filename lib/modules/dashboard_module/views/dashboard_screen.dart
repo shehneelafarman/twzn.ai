@@ -16,14 +16,14 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final DashboardController dashboardController = Get.find<DashboardController>();
+  final DashboardController dashboardCtrl = Get.find();
   final service = HealthService();
   final HealthController healthController = Get.find();
 
   @override
   void initState() {
     super.initState();
-    dashboardController.healthDataInitialization(context);
+    dashboardCtrl.healthDataInitialization(context);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await service.fetchTodaySummary();
@@ -42,11 +42,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Obx(() {
       return Scaffold(
-        body: dashboardController.screens[dashboardController.currentIndex.value],
+        body: dashboardCtrl.screens[dashboardCtrl.currentIndex.value],
         bottomNavigationBar: BottomNavigationBar(
           backgroundColor: Colors.grey[800],
-          currentIndex: dashboardController.currentIndex.value,
-          onTap: dashboardController.changeTab,
+          currentIndex: dashboardCtrl.currentIndex.value,
+          onTap: dashboardCtrl.changeTab,
           selectedItemColor: AppColors.lightPrimary,
           unselectedItemColor: Colors.grey,
           selectedLabelStyle: TextStyle(fontSize: 10.sp),

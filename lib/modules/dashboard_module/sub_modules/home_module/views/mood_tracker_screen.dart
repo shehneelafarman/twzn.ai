@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
@@ -22,9 +23,46 @@ class MoodTrackerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: themeController.background,
+      // App bar
+      appBar: AppBar(
+        backgroundColor: themeController.background,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 100.h, // increase AppBar height
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(height: 10.h),
+            TextButton(
+              onPressed: () {
+                Get.back();
+              },
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.arrow_back, color: themeController.primary),
+                  SizedBox(width: 4.w),
+                  Text(
+                    'Back',
+                    style: AppTextStyles.body.copyWith(
+                      color: themeController.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      // body section
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(20.w),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -195,10 +233,7 @@ class MoodTrackerScreen extends StatelessWidget {
               ),
               SizedBox(height: 5.h),
               RecentMoodEntryCard(
-                animatedEmoji: AnimatedEmoji(
-                  AnimatedEmojis.blush,
-                  size: 40.w,
-                ),
+                animatedEmoji: AnimatedEmoji(AnimatedEmojis.blush, size: 40.w),
                 title: "Today",
                 subtitle: "Feeling energetic after morning walk",
               ),
@@ -226,7 +261,7 @@ class MoodTrackerScreen extends StatelessWidget {
                 title: "Dec 19",
                 subtitle: "Stomach discomfort",
               ),
-              SizedBox(height: 50.h)
+              SizedBox(height: 50.h),
             ],
           ),
         ),

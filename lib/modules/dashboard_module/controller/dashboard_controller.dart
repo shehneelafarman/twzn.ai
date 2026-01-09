@@ -16,12 +16,14 @@ import 'package:watchapp/modules/dashboard_module/views/widgets/dashboard_widget
 class DashboardController extends GetxController {
   var currentIndex = 0.obs;
 
+ final HealthController healthController = Get.find();
+
   void changeTab(int index) {
     currentIndex.value = index;
   }
 
   // all pages
-  final List<Widget> screens = [
+   List<Widget> screens = [
     HomeScreen(),
     HealthMetricsScreen(),
     CoachScreen(),
@@ -31,7 +33,7 @@ class DashboardController extends GetxController {
 
   //   health initialization
   Future<void> healthDataInitialization(BuildContext context) async {
-    HealthController healthController = Get.find();
+    
     final service = HealthService();
     log('DASHBOARD: Initializing health data...');
     healthController.isDateLoading.value = true;

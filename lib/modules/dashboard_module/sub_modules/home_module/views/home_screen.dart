@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
+import 'package:watchapp/modules/dashboard_module/controller/dashboard_controller.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/ai_fitness_coach_screen.dart';
@@ -11,14 +12,14 @@ import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/mood_tracker_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/nutrition_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/widgets/quick_actions_cards.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/reports_module/controllers/report_controller.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
   final ThemeController themeController = Get.find();
-  final ReportController reportController = Get.find();
+  // final ReportController reportController = Get.find();
   final AuthController authCtrl = Get.find();
+  final DashboardController dashboardCtrl = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -52,19 +53,24 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const Spacer(),
-                  Obx(
-                    () => CircleAvatar(
-                      radius: 28.r,
-                      backgroundColor: AppColors.lightPrimary,
-                      child: Text(
-                        // reactive first letter of username
-                        authCtrl.userModel.value?.name.isNotEmpty == true
-                            ? authCtrl.userModel.value!.name[0].toUpperCase()
-                            : 'U',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.bold,
+                  GestureDetector(
+                    onTap: () {
+                      dashboardCtrl.currentIndex.value = 2; 
+                    },
+                    child: Obx(
+                      () => CircleAvatar(
+                        radius: 28.r,
+                        backgroundColor: AppColors.lightPrimary,
+                        child: Text(
+                          // reactive first letter of username
+                          authCtrl.userModel.value?.name.isNotEmpty == true
+                              ? authCtrl.userModel.value!.name[0].toUpperCase()
+                              : 'U',
+                          style: TextStyle(
+                            color: AppColors.darkText,
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),

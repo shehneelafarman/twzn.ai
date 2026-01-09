@@ -21,6 +21,7 @@ class InitialBinding extends Bindings {
 
       Get.put(HealthController());
       Get.put(DashboardController());
+
       Get.put(ReportController());
 
       Get.put(PersonalDetailsController());

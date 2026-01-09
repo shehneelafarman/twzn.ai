@@ -7,7 +7,6 @@ import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/coach_module/controllers/coach_chat_controller.dart';
-
 class CoachScreen extends StatelessWidget {
   CoachScreen({super.key});
 
@@ -16,12 +15,37 @@ class CoachScreen extends StatelessWidget {
   final CoachChatController chatController = Get.find();
   final AuthController authCtrl = Get.find();
 
+  final ScrollController scrollController = ScrollController(); // 🔹 Add this
+
   final List<String> cardTitles = [
     "Insights",
     "Workout",
     "Nutrition",
     "Motivation",
   ];
+
+  void _sendMessage(BuildContext context) {
+    final text = inputController.text.trim();
+    if (text.isEmpty) return;
+
+    // 1️⃣ Hide keyboard
+    FocusScope.of(context).unfocus();
+
+    // 2️⃣ Send message
+    chatController.sendUserMessage(text);
+    inputController.clear();
+
+    // 3️⃣ Scroll to bottom after a short delay to ensure message is added
+    Future.delayed(const Duration(milliseconds: 100), () {
+      if (scrollController.hasClients) {
+        scrollController.animateTo(
+          scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +55,7 @@ class CoachScreen extends StatelessWidget {
         children: [
           // Scrollable content
           CustomScrollView(
+            controller: scrollController, // 🔹 Add this
             slivers: [
               SliverAppBar(
                 backgroundColor: themeController.background,
@@ -39,8 +64,6 @@ class CoachScreen extends StatelessWidget {
                 elevation: 0,
                 scrolledUnderElevation: 0,
                 toolbarHeight: 450.h,
-
-                // 🔹 ADD THIS
                 bottom: PreferredSize(
                   preferredSize: Size.fromHeight(1),
                   child: Container(
@@ -48,7 +71,6 @@ class CoachScreen extends StatelessWidget {
                     color: themeController.textSecondary.withOpacity(0.5),
                   ),
                 ),
-
                 flexibleSpace: SafeArea(
                   bottom: false,
                   child: Padding(
@@ -79,7 +101,6 @@ class CoachScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 12.h),
-
                         SizedBox(
                           height: 300.h,
                           child: ListView.separated(
@@ -124,30 +145,24 @@ class CoachScreen extends StatelessWidget {
                   ),
                 ),
               ),
-
-              // body section
               SliverPadding(
                 padding: EdgeInsets.only(
                   left: 16.w,
                   right: 16.w,
                   top: 16.h,
-                  bottom: 116.h, // space for bottom input
+                  bottom: 116.h,
                 ),
                 sliver: SliverToBoxAdapter(
                   child: Obx(() {
                     final user = authCtrl.userModel.value;
-                    // Get first letter for avatar
                     String avatarLetter = 'U';
-
-                    if (user != null) {
-                      if (user.name.isNotEmpty) {
-                        avatarLetter = user.name[0].toUpperCase();
-                      }
+                    if (user != null && user.name.isNotEmpty) {
+                      avatarLetter = user.name[0].toUpperCase();
                     }
+
                     return Column(
                       children: chatController.messages.map((message) {
                         final isUser = message.role == 'user';
-
                         return Padding(
                           padding: EdgeInsets.only(bottom: 12.h),
                           child: Align(
@@ -155,7 +170,7 @@ class CoachScreen extends StatelessWidget {
                                 ? Alignment.centerRight
                                 : Alignment.centerLeft,
                             child: Row(
-                              mainAxisSize: MainAxisSize.min, // Important
+                              mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 if (!isUser)
@@ -164,8 +179,6 @@ class CoachScreen extends StatelessWidget {
                                     color: AppColors.darkPrimary,
                                   ),
                                 if (!isUser) SizedBox(width: 10.w),
-
-                                // Message bubble
                                 Column(
                                   crossAxisAlignment: isUser
                                       ? CrossAxisAlignment.end
@@ -181,19 +194,16 @@ class CoachScreen extends StatelessWidget {
                                       ),
                                       decoration: BoxDecoration(
                                         color: isUser
-                                            ? AppColors.darkPrimary.withOpacity(
-                                                0.9,
-                                              )
+                                            ? AppColors.darkPrimary
+                                                .withOpacity(0.9)
                                             : Colors.grey.shade300,
                                         borderRadius: BorderRadius.only(
                                           bottomLeft: Radius.circular(16.r),
                                           bottomRight: Radius.circular(16.r),
                                           topLeft: Radius.circular(
-                                            isUser ? 16.r : 0,
-                                          ),
+                                              isUser ? 16.r : 0),
                                           topRight: Radius.circular(
-                                            isUser ? 0 : 16.r,
-                                          ),
+                                              isUser ? 0 : 16.r),
                                         ),
                                       ),
                                       child: Text(
@@ -216,7 +226,6 @@ class CoachScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-
                                 if (isUser) SizedBox(width: 10.w),
                                 if (isUser)
                                   CircleAvatar(
@@ -226,7 +235,6 @@ class CoachScreen extends StatelessWidget {
                                       avatarLetter,
                                       style: TextStyle(
                                         color: Colors.white,
-                                        // fontSize: 10.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -243,7 +251,6 @@ class CoachScreen extends StatelessWidget {
             ],
           ),
 
-          /// 🔹 FIXED BOTTOM INPUT
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -251,8 +258,6 @@ class CoachScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               decoration: BoxDecoration(
                 color: themeController.background,
-
-                /// top border separator
                 border: Border(
                   top: BorderSide(
                     color: themeController.textSecondary.withOpacity(0.5),
@@ -262,7 +267,6 @@ class CoachScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  /// Input with shadow
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
@@ -298,15 +302,9 @@ class CoachScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   SizedBox(width: 10.w),
-
-                  /// Send button
                   ElevatedButton(
-                    onPressed: () {
-                      chatController.sendUserMessage(inputController.text);
-                      inputController.clear();
-                    },
+                    onPressed: () => _sendMessage(context), // 🔹 Use new function
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.darkPrimary,
                       padding: EdgeInsets.symmetric(

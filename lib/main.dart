@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'TWZN.AI',
           initialBinding: InitialBinding(),
-          initialRoute: Routes.login,
+          initialRoute: Routes.splash,
           getPages: AppPages.pages,
         );
       },

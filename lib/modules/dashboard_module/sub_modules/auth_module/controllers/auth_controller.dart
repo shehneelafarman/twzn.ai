@@ -21,19 +21,7 @@ class AuthController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Bind Firebase user stream
     firebaseUser.bindStream(_auth.authStateChanges());
-    ever(firebaseUser, _setInitialScreen);
-  }
-
-  // ---------------- INITIAL SCREEN ----------------
-  void _setInitialScreen(User? user) async {
-    if (user == null) {
-      Get.offAllNamed(Routes.login);
-    } else {
-      await fetchUser();
-      Get.offAllNamed(Routes.dashboard);
-    }
   }
 
   // ---------------- SIGN UP ----------------
@@ -124,6 +112,8 @@ class AuthController extends GetxController {
       // Fetch user data
       await fetchUser();
 
+      Get.offAllNamed(Routes.dashboard);
+
       Get.snackbar(
         'Success',
         'Logged in successfully!',
@@ -146,23 +136,40 @@ class AuthController extends GetxController {
 
   // ---------------- LOGOUT ----------------
   Future<void> logout() async {
-    await _auth.signOut();
-    userModel.value = null;
-
+  try {
+    // Reset dashboard index first
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().currentIndex.value = 0;
     }
 
-    Get.offAllNamed(Routes.login);
-
+    // Show snackbar before navigation
     Get.snackbar(
       'Success',
       'Logged out successfully',
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: AppColors.success.withOpacity(0.7),
       colorText: Colors.white,
+      duration: const Duration(seconds: 2),
+    );
+
+    // Sign out from Firebase
+    await _auth.signOut();
+    userModel.value = null;
+
+    // Navigate to login
+    Get.offAllNamed(Routes.login);
+
+  } catch (e) {
+    Get.snackbar(
+      'Error',
+      'Logout failed: $e',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.red.withOpacity(0.7),
+      colorText: Colors.white,
     );
   }
+}
+
 
   // ---------------- FETCH USER ----------------
   Future<void> fetchUser() async {

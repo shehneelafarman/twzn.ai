@@ -18,6 +18,13 @@ class DashboardController extends GetxController {
 
  final HealthController healthController = Get.find();
 
+  @override
+  void onInit() {
+    super.onInit();
+    // Reset index whenever dashboard is opened
+    currentIndex.value = 0;
+  }
+
   void changeTab(int index) {
     currentIndex.value = index;
   }

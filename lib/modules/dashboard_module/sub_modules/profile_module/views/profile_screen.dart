@@ -259,7 +259,64 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       ElevatedButton(
                         onPressed: () {
-                          authCtrl.logout();
+                          Get.defaultDialog(
+                            title: "Logout",
+                            titleStyle: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                            middleText: "Are you sure you want to logout?",
+                            middleTextStyle: TextStyle(
+                              fontSize: 14.sp,
+                              color: Colors.black87,
+                            ),
+                            backgroundColor: Colors.white,
+                            radius: 12,
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 20.w,
+                              vertical: 10.h,
+                            ),
+                            cancel: ElevatedButton(
+                              onPressed: () {
+                                Get.back(); // close dialog
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.grey.shade400,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                minimumSize: Size(100.w, 40.h),
+                              ),
+                              child: Text(
+                                "Cancel",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            confirm: ElevatedButton(
+                              onPressed: () {
+                                authCtrl.logout(); // call logout
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.error,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                minimumSize: Size(100.w, 40.h),
+                              ),
+                              child: Text(
+                                "Logout",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.error.withOpacity(0.1),
@@ -277,6 +334,7 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+
                       SizedBox(height: 22.h),
                       Text(
                         'Version 1.0.0',

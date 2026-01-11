@@ -6,7 +6,6 @@ import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/contro
 import 'package:watchapp/modules/dashboard_module/sub_modules/coach_module/controllers/coach_chat_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/health_metrics_module/controllers/nutrition_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/controllers/mood_tracker_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/personal_details_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/request_prescription_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/reports_module/controllers/report_controller.dart';
 import 'package:watchapp/modules/health_module/controller/health_controller.dart';
@@ -24,7 +23,6 @@ class InitialBinding extends Bindings {
 
       Get.put(ReportController());
 
-      Get.put(PersonalDetailsController());
       Get.put(RequestPrescriptionController());
       Get.put(CoachChatController());
       Get.put(NutritionController());

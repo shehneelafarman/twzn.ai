@@ -2,10 +2,7 @@ import 'package:animated_emoji/emoji.dart';
 import 'package:animated_emoji/emojis.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
@@ -17,17 +14,19 @@ class MoodTrackerScreen extends StatelessWidget {
   MoodTrackerScreen({super.key});
 
   final ThemeController themeController = Get.find();
-  final MoodTrackerController moodTrackerCtrl = Get.find();
+  final MoodTrackerController moodTrackerCtrl = Get.put(
+    MoodTrackerController(),
+  );
 
   @override
   Widget build(BuildContext context) {
+    moodTrackerCtrl.resetMood();
     return Scaffold(
       backgroundColor: themeController.background,
-      // App bar
       appBar: AppBar(
         backgroundColor: themeController.background,
         automaticallyImplyLeading: false,
-        toolbarHeight: 100.h, // increase AppBar height
+        toolbarHeight: 100.h,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -58,8 +57,6 @@ class MoodTrackerScreen extends StatelessWidget {
           ],
         ),
       ),
-
-      // body section
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -80,9 +77,9 @@ class MoodTrackerScreen extends StatelessWidget {
                   color: themeController.textSecondary,
                 ),
               ),
-
               SizedBox(height: 24.h),
 
+              // Mood Selector & Notes
               Container(
                 padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 16.h),
                 decoration: BoxDecoration(
@@ -100,15 +97,14 @@ class MoodTrackerScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Emoji Row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         EmojiContainer(
                           emoji: AnimatedEmoji(AnimatedEmojis.sad, size: 40.w),
                           value: "Very Bad",
-                          onTap: () {
-                            moodTrackerCtrl.recordMood(1);
-                          },
+                          onTap: () => moodTrackerCtrl.selectMood(1),
                         ),
                         EmojiContainer(
                           emoji: AnimatedEmoji(
@@ -116,9 +112,7 @@ class MoodTrackerScreen extends StatelessWidget {
                             size: 40.w,
                           ),
                           value: "Bad",
-                          onTap: () {
-                            moodTrackerCtrl.recordMood(3);
-                          },
+                          onTap: () => moodTrackerCtrl.selectMood(3),
                         ),
                         EmojiContainer(
                           emoji: AnimatedEmoji(
@@ -126,9 +120,7 @@ class MoodTrackerScreen extends StatelessWidget {
                             size: 40.w,
                           ),
                           value: "Neutral",
-                          onTap: () {
-                            moodTrackerCtrl.recordMood(5);
-                          },
+                          onTap: () => moodTrackerCtrl.selectMood(5),
                         ),
                         EmojiContainer(
                           emoji: AnimatedEmoji(
@@ -136,9 +128,7 @@ class MoodTrackerScreen extends StatelessWidget {
                             size: 40.w,
                           ),
                           value: "Good",
-                          onTap: () {
-                            moodTrackerCtrl.recordMood(7);
-                          },
+                          onTap: () => moodTrackerCtrl.selectMood(7),
                         ),
                         EmojiContainer(
                           emoji: AnimatedEmoji(
@@ -146,14 +136,13 @@ class MoodTrackerScreen extends StatelessWidget {
                             size: 40.w,
                           ),
                           value: "Very Good",
-                          onTap: () {
-                            moodTrackerCtrl.recordMood(10);
-                          },
+                          onTap: () => moodTrackerCtrl.selectMood(10),
                         ),
                       ],
                     ),
                     SizedBox(height: 24.h),
 
+                    // Notes
                     Text(
                       "Notes (optional)",
                       style: AppTextStyles.bodySemibold.copyWith(
@@ -163,6 +152,7 @@ class MoodTrackerScreen extends StatelessWidget {
                     SizedBox(height: 8.h),
                     TextField(
                       maxLines: 3,
+                      controller: moodTrackerCtrl.notesController,
                       decoration: InputDecoration(
                         hintText: "Any side effects or feelings to note?",
                         hintStyle: TextStyle(
@@ -170,23 +160,15 @@ class MoodTrackerScreen extends StatelessWidget {
                           color: Colors.grey.shade500,
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(
-                            12.r,
-                          ), // Rounded corners
+                          borderRadius: BorderRadius.circular(12.r),
                           borderSide: BorderSide(
-                            color: Colors
-                                .grey
-                                .shade400, // Border color when not focused
-                            width: 1.w, // Border thickness
+                            color: Colors.grey.shade400,
+                            width: 1.w,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide(
-                            color: AppColors
-                                .darkPrimary, // Border color when focused
-                            // width: 1.5.w, // Slightly thicker on focus
-                          ),
+                          borderSide: BorderSide(color: AppColors.darkPrimary),
                         ),
                         contentPadding: EdgeInsets.symmetric(
                           vertical: 12.h,
@@ -196,35 +178,46 @@ class MoodTrackerScreen extends StatelessWidget {
                       style: TextStyle(fontSize: 16.sp, color: Colors.black),
                     ),
                     SizedBox(height: 24.h),
-                    Obx(
-                      () => SizedBox(
-                        width: double.infinity,
-                        height: 50.h,
-                        child: ElevatedButton(
-                          onPressed: moodTrackerCtrl.selectedMood.value == 0
-                              ? null
-                              : () {},
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.darkPrimary,
-                            foregroundColor:
-                                AppColors.darkText, // Enabled colors
-                            disabledBackgroundColor: AppColors.darkPrimary
-                                .withOpacity(0.4),
-                            disabledForegroundColor: AppColors.darkPrimary
-                                .withOpacity(0.4), // Disabled colors
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14.r),
-                            ),
-                          ),
-                          child: Text("Save Mood Entry"),
-                        ),
-                      ),
-                    ),
+
+                    // Save Button
+                   Obx(
+  () => SizedBox(
+    width: double.infinity,
+    height: 50.h,
+    child: ElevatedButton(
+      onPressed: moodTrackerCtrl.selectedMood.value == 0
+          ? null
+          : () async {
+              // Dismiss the keyboard
+              FocusScope.of(context).unfocus();
+
+              // Save mood
+              await moodTrackerCtrl.saveMood();
+            },
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.darkPrimary,
+        foregroundColor: AppColors.darkText,
+        disabledBackgroundColor:
+            AppColors.darkPrimary.withOpacity(0.4),
+        disabledForegroundColor:
+            AppColors.darkPrimary.withOpacity(0.4),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14.r),
+        ),
+      ),
+      child: Text("Save Mood Entry"),
+    ),
+  ),
+),
+
                   ],
                 ),
               ),
+
               SizedBox(height: 24.h),
+
+              // Recent Entries
               Text(
                 "Recent Entries",
                 style: AppTextStyles.bodySemibold.copyWith(
@@ -232,35 +225,48 @@ class MoodTrackerScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 5.h),
-              RecentMoodEntryCard(
-                animatedEmoji: AnimatedEmoji(AnimatedEmojis.blush, size: 40.w),
-                title: "Today",
-                subtitle: "Feeling energetic after morning walk",
-              ),
-              RecentMoodEntryCard(
-                animatedEmoji: AnimatedEmoji(
-                  AnimatedEmojis.slightlyHappy,
-                  size: 40.w,
+
+              Obx(
+                () => Column(
+                  children: moodTrackerCtrl.recentEntries.map((entry) {
+                    final now = DateTime.now();
+                    final difference = now.difference(entry.timestamp).inDays;
+
+                    String title;
+                    if (difference == 0) {
+                      title = "Today";
+                    } else if (difference == 1) {
+                      title = "Yesterday";
+                    } else {
+                      title = "${entry.timestamp.month}/${entry.timestamp.day}";
+                    }
+
+                    final emoji = () {
+                      switch (entry.mood) {
+                        case 1:
+                          return AnimatedEmojis.sad;
+                        case 3:
+                          return AnimatedEmojis.slightlyFrowning;
+                        case 5:
+                          return AnimatedEmojis.slightlyHappy;
+                        case 7:
+                          return AnimatedEmojis.blush;
+                        case 10:
+                          return AnimatedEmojis.smileWithBigEyes;
+                        default:
+                          return AnimatedEmojis.slightlyHappy;
+                      }
+                    }();
+
+                    return RecentMoodEntryCard(
+                      animatedEmoji: AnimatedEmoji(emoji, size: 40.w),
+                      title: title,
+                      subtitle: entry.notes.isNotEmpty ? entry.notes : '',
+                    );
+                  }).toList(),
                 ),
-                title: "Yesterday",
-                subtitle: "Mild Nausea after injection",
               ),
-              RecentMoodEntryCard(
-                animatedEmoji: AnimatedEmoji(
-                  AnimatedEmojis.smileWithBigEyes,
-                  size: 40.w,
-                ),
-                title: "Dec 20",
-                subtitle: "Great day, no side effects",
-              ),
-              RecentMoodEntryCard(
-                animatedEmoji: AnimatedEmoji(
-                  AnimatedEmojis.slightlyFrowning,
-                  size: 40.w,
-                ),
-                title: "Dec 19",
-                subtitle: "Stomach discomfort",
-              ),
+
               SizedBox(height: 50.h),
             ],
           ),

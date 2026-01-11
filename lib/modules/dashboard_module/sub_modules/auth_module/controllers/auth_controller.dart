@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/routes/routes.dart';
 import 'package:watchapp/modules/dashboard_module/controller/dashboard_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/personal_details_model.dart';
 import '../models/user_model.dart'; // Import the UserModel
 
 class AuthController extends GetxController {
@@ -26,7 +25,7 @@ class AuthController extends GetxController {
 
   // ---------------- SIGN UP ----------------
   Future<void> signup(
-    String name,
+    String firstName, // replaced 'name' with 'firstName'
     String email,
     String password,
     String? weightStr,
@@ -57,16 +56,31 @@ class AuthController extends GetxController {
         password: password.trim(),
       );
 
-      // Create UserModel with proper data types
+      // Create UserModel with firstName instead of name
       UserModel newUser = UserModel(
         uid: cred.user!.uid,
-        name: name.trim(),
+        firstName: firstName.trim(),
+        lastName: '',
         email: email.trim(),
+        createdAt: Timestamp.now(),
+
+        height: height,
         weight: weight,
         waist: waist,
-        height: height, // <-- new field
         age: age,
-        createdAt: Timestamp.now(),
+
+        dob: '',
+        phone: '',
+
+        insuranceProvider: '',
+        policyNumber: '',
+        groupNumber: '',
+        memberId: '',
+        effectiveDate: '',
+
+        contactName: '',
+        relationship: '',
+        contactPhone: '',
       );
 
       // Save to Firestore
@@ -77,6 +91,8 @@ class AuthController extends GetxController {
 
       // Fetch user data
       await fetchUser();
+
+      Get.offAllNamed(Routes.dashboard);
 
       // Success snackbar
       Get.snackbar(
@@ -136,40 +152,38 @@ class AuthController extends GetxController {
 
   // ---------------- LOGOUT ----------------
   Future<void> logout() async {
-  try {
-    // Reset dashboard index first
-    if (Get.isRegistered<DashboardController>()) {
-      Get.find<DashboardController>().currentIndex.value = 0;
+    try {
+      // Reset dashboard index first
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().currentIndex.value = 0;
+      }
+
+      // Show snackbar before navigation
+      Get.snackbar(
+        'Success',
+        'Logged out successfully',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.success.withOpacity(0.7),
+        colorText: Colors.white,
+        duration: const Duration(seconds: 2),
+      );
+
+      // Sign out from Firebase
+      await _auth.signOut();
+      userModel.value = null;
+
+      // Navigate to login
+      Get.offAllNamed(Routes.login);
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Logout failed: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.withOpacity(0.7),
+        colorText: Colors.white,
+      );
     }
-
-    // Show snackbar before navigation
-    Get.snackbar(
-      'Success',
-      'Logged out successfully',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.success.withOpacity(0.7),
-      colorText: Colors.white,
-      duration: const Duration(seconds: 2),
-    );
-
-    // Sign out from Firebase
-    await _auth.signOut();
-    userModel.value = null;
-
-    // Navigate to login
-    Get.offAllNamed(Routes.login);
-
-  } catch (e) {
-    Get.snackbar(
-      'Error',
-      'Logout failed: $e',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.red.withOpacity(0.7),
-      colorText: Colors.white,
-    );
   }
-}
-
 
   // ---------------- FETCH USER ----------------
   Future<void> fetchUser() async {
@@ -185,22 +199,21 @@ class AuthController extends GetxController {
     }
   }
 
-  // ---------------- SAVE PERSONAL DETAILS ----------------
-  Future<void> savePersonalDetails(PersonalDetailsModel details) async {
+  // ---------------- UPDATE USER DETAILS ----------------
+  Future<void> updateUserDetails(UserModel updatedUser) async {
     if (firebaseUser.value == null) return;
 
     try {
       isLoading.value = true;
 
-      // Reference to the personal_details subcollection
-      final docRef = _firestore
+      await _firestore
           .collection('users')
           .doc(firebaseUser.value!.uid)
-          .collection('personal_details')
-          .doc('main'); // 'main' ensures only one personal details doc per user
+          .update(updatedUser.toMap());
 
-      await docRef.set(details.toMap());
-
+      // Update local state
+      userModel.value = updatedUser;
+      Get.back();
       Get.snackbar(
         'Success',
         'Personal details saved successfully!',
@@ -211,7 +224,7 @@ class AuthController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'Failed to save personal details: $e',
+        'Failed to update profile: $e',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.error.withOpacity(0.7),
         colorText: Colors.white,

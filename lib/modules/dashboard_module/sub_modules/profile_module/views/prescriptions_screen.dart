@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/request_prescription_screen.dart';
+import '../controllers/prescriptions_controller.dart';
+import 'request_prescription_screen.dart';
+import '../widgets/prescription_card.dart';
 
 class PrescriptionsScreen extends StatelessWidget {
   const PrescriptionsScreen({super.key});
@@ -11,6 +14,7 @@ class PrescriptionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeController themeController = Get.find<ThemeController>();
+    final PrescriptionsController controller = Get.put(PrescriptionsController());
 
     return DefaultTabController(
       length: 2,
@@ -24,18 +28,12 @@ class PrescriptionsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Prescriptions',
-                style: AppTextStyles.title.copyWith(
-                  color: themeController.text,
-                ),
+                style: AppTextStyles.title.copyWith(color: themeController.text),
               ),
             ),
             actions: [
               IconButton(
-                icon: Icon(
-                  Icons.close,
-                  size: 24.r,
-                  color: themeController.text,
-                ),
+                icon: Icon(Icons.close, size: 24.r, color: themeController.text),
                 onPressed: () => Get.back(),
               ),
             ],
@@ -45,32 +43,54 @@ class PrescriptionsScreen extends StatelessWidget {
               unselectedLabelColor: themeController.text,
               indicatorWeight: 2.h,
               tabs: [
-                Tab(child: Center(child: Text('Requests (0)'))),
-                Tab(child: Center(child: Text('History (0)'))),
+                Tab(
+                  child: Center(child: Text('Requests (${controller.requestsList.length})')),
+                ),
+                Tab(
+                  child: Center(child: Text('History (${controller.historyList.length})')),
+                ),
               ],
-              // Make tabs occupy equal width
               isScrollable: false,
             ),
           ),
           body: TabBarView(
             children: [
-              Padding(
-                padding: EdgeInsets.all(24.r),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      'No Prescription Requests',
-                      style: TextStyle(color: themeController.text),
-                    ),
-                    SizedBox(height: 16.h),
-                    ElevatedButton(
+              // Requests Tab
+              Stack(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(16.r, 16.r, 16.r, 70.h), // bottom padding for button
+                    child: controller.isLoading.value
+                        ? Center(child: CircularProgressIndicator())
+                        : controller.requestsList.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'No Prescription Requests',
+                                  style: TextStyle(color: themeController.text),
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: controller.requestsList.length,
+                                itemBuilder: (context, index) {
+                                  final item = controller.requestsList[index];
+                                  return PrescriptionCard(
+                                    item: item,
+                                  );
+                                },
+                              ),
+                  ),
+                  // Button inside Requests tab
+                  Positioned(
+                    left: 16.r,
+                    right: 16.r,
+                    bottom: 16.h,
+                    child: ElevatedButton(
                       onPressed: () {
                         Get.to(() => RequestPrescriptionScreen());
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF3B82F6),
-                        minimumSize: Size(180.w, 45.h),
+                        backgroundColor: AppColors.darkPrimary,
+                        minimumSize: Size(100.w, 50.h),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.r),
                         ),
@@ -79,22 +99,36 @@ class PrescriptionsScreen extends StatelessWidget {
                         'Request Prescription',
                         style: TextStyle(
                           color: themeController.background,
-                          fontSize: 14.sp,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(24.r),
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Text(
-                    'No Prescription History',
-                    style: TextStyle(color: themeController.text),
                   ),
-                ),
+                ],
+              ),
+
+              // History Tab
+              Padding(
+                padding: EdgeInsets.fromLTRB(16.r, 16.r, 16.r, 16.r),
+                child: controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : controller.historyList.isEmpty
+                        ? Center(
+                            child: Text(
+                              'No Prescription History',
+                              style: TextStyle(color: themeController.text),
+                            ),
+                          )
+                        : ListView.builder(
+                            itemCount: controller.historyList.length,
+                            itemBuilder: (context, index) {
+                              final item = controller.historyList[index];
+                              return PrescriptionCard(
+                                item: item,
+                              );
+                            },
+                          ),
               ),
             ],
           ),

@@ -1,24 +1,24 @@
 class PrescriptionRequestModel {
-  // === Medication Information ===
+  // === Existing fields ===
   String medicationName;
   String dosage;
   String quantity;
   String refills;
-
-  // === Prescribing Doctor ===
   String doctorName;
-
-  // === Preferred Pharmacy ===
   String pharmacyName;
   String pharmacyPhone;
   String pharmacyAddress;
-
-  // === Additional Notes ===
   String additionalNotes;
+  String createdDate;
+  String createdTime;
 
-  // === Timestamp ===
-  String createdDate; // format: YYYY-MM-DD
-  String createdTime; // format: HH:mm:ss
+  // === New fields ===
+  String prescriptionStartDate;
+  String prescriptionExpiryDate;
+  String prescriptionCycleDate;
+
+  /// Status for requests tab
+  String status; // Active / Refill / Pending etc.
 
   PrescriptionRequestModel({
     required this.medicationName,
@@ -32,10 +32,19 @@ class PrescriptionRequestModel {
     required this.additionalNotes,
     String? createdDate,
     String? createdTime,
+    String? prescriptionStartDate,
+    String? prescriptionExpiryDate,
+    String? prescriptionCycleDate,
+    this.status = '',
   })  : createdDate = createdDate ?? _getCurrentDate(),
-        createdTime = createdTime ?? _getCurrentTime();
+        createdTime = createdTime ?? _getCurrentTime(),
+        prescriptionStartDate = prescriptionStartDate ?? _getCurrentDate(),
+        prescriptionExpiryDate = prescriptionExpiryDate ??
+            _calculateExpiryDate(quantity, refills),
+        prescriptionCycleDate =
+            prescriptionCycleDate ?? _calculateCycleDate(quantity);
 
-  // === Helper methods to get current date/time ===
+  // === Helper functions ===
   static String _getCurrentDate() {
     final now = DateTime.now();
     return "${now.year.toString().padLeft(4,'0')}-${now.month.toString().padLeft(2,'0')}-${now.day.toString().padLeft(2,'0')}";
@@ -46,7 +55,22 @@ class PrescriptionRequestModel {
     return "${now.hour.toString().padLeft(2,'0')}:${now.minute.toString().padLeft(2,'0')}:${now.second.toString().padLeft(2,'0')}";
   }
 
-  // === Convert model to Map (for database or JSON storage) ===
+  static String _calculateExpiryDate(String quantityStr, String refillsStr) {
+    final quantity = int.tryParse(quantityStr) ?? 0;
+    final refills = int.tryParse(refillsStr) ?? 0;
+    final now = DateTime.now();
+    final expiryDate = now.add(Duration(days: quantity * refills));
+    return "${expiryDate.year.toString().padLeft(4,'0')}-${expiryDate.month.toString().padLeft(2,'0')}-${expiryDate.day.toString().padLeft(2,'0')}";
+  }
+
+  static String _calculateCycleDate(String quantityStr) {
+    final quantity = int.tryParse(quantityStr) ?? 0;
+    final now = DateTime.now();
+    final cycleDate = now.add(Duration(days: quantity));
+    return "${cycleDate.year.toString().padLeft(4,'0')}-${cycleDate.month.toString().padLeft(2,'0')}-${cycleDate.day.toString().padLeft(2,'0')}";
+  }
+
+  // === toMap & fromMap ===
   Map<String, dynamic> toMap() {
     return {
       'medicationName': medicationName,
@@ -60,10 +84,13 @@ class PrescriptionRequestModel {
       'additionalNotes': additionalNotes,
       'createdDate': createdDate,
       'createdTime': createdTime,
+      'prescriptionStartDate': prescriptionStartDate,
+      'prescriptionExpiryDate': prescriptionExpiryDate,
+      'prescriptionCycleDate': prescriptionCycleDate,
+      'status': status,
     };
   }
 
-  // === Create model from Map (from database or JSON) ===
   factory PrescriptionRequestModel.fromMap(Map<String, dynamic> map) {
     return PrescriptionRequestModel(
       medicationName: map['medicationName'] ?? '',
@@ -77,9 +104,10 @@ class PrescriptionRequestModel {
       additionalNotes: map['additionalNotes'] ?? '',
       createdDate: map['createdDate'],
       createdTime: map['createdTime'],
+      prescriptionStartDate: map['prescriptionStartDate'],
+      prescriptionExpiryDate: map['prescriptionExpiryDate'],
+      prescriptionCycleDate: map['prescriptionCycleDate'],
+      status: map['status'] ?? '',
     );
   }
-
-  // Optional: Convert to JSON
-  String toJson() => toMap().toString();
 }

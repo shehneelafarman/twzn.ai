@@ -63,8 +63,8 @@ class HomeScreen extends StatelessWidget {
                         backgroundColor: AppColors.lightPrimary,
                         child: Text(
                           // reactive first letter of username
-                          authCtrl.userModel.value?.name.isNotEmpty == true
-                              ? authCtrl.userModel.value!.name[0].toUpperCase()
+                          authCtrl.userModel.value?.firstName.isNotEmpty == true
+                              ? authCtrl.userModel.value!.firstName[0].toUpperCase()
                               : 'U',
                           style: TextStyle(
                             color: AppColors.darkText,

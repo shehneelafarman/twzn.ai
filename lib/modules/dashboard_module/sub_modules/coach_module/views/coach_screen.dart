@@ -7,6 +7,7 @@ import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/coach_module/controllers/coach_chat_controller.dart';
+
 class CoachScreen extends StatelessWidget {
   CoachScreen({super.key});
 
@@ -15,7 +16,7 @@ class CoachScreen extends StatelessWidget {
   final CoachChatController chatController = Get.find();
   final AuthController authCtrl = Get.find();
 
-  final ScrollController scrollController = ScrollController(); // 🔹 Add this
+  final ScrollController scrollController = ScrollController();
 
   final List<String> cardTitles = [
     "Insights",
@@ -28,15 +29,27 @@ class CoachScreen extends StatelessWidget {
     final text = inputController.text.trim();
     if (text.isEmpty) return;
 
-    // 1️⃣ Hide keyboard
+    // Hide keyboard
     FocusScope.of(context).unfocus();
 
-    // 2️⃣ Send message
+    // Send message
     chatController.sendUserMessage(text);
     inputController.clear();
 
-    // 3️⃣ Scroll to bottom after a short delay to ensure message is added
-    Future.delayed(const Duration(milliseconds: 100), () {
+    // Scroll to bottom after UI updates
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scrollController.hasClients) {
+        scrollController.animateTo(
+          scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (scrollController.hasClients) {
         scrollController.animateTo(
           scrollController.position.maxScrollExtent,
@@ -49,13 +62,15 @@ class CoachScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Scroll to bottom on first build
+    _scrollToBottom();
+
     return Scaffold(
       backgroundColor: themeController.background,
       body: Stack(
         children: [
-          // Scrollable content
           CustomScrollView(
-            controller: scrollController, // 🔹 Add this
+            controller: scrollController,
             slivers: [
               SliverAppBar(
                 backgroundColor: themeController.background,
@@ -86,7 +101,7 @@ class CoachScreen extends StatelessWidget {
                             ),
                             SizedBox(width: 10.w),
                             Text(
-                              'TWAZ Coach',
+                              'TWZN Coach',
                               style: AppTextStyles.title.copyWith(
                                 color: themeController.text,
                               ),
@@ -156,9 +171,12 @@ class CoachScreen extends StatelessWidget {
                   child: Obx(() {
                     final user = authCtrl.userModel.value;
                     String avatarLetter = 'U';
-                    if (user != null && user.name.isNotEmpty) {
-                      avatarLetter = user.name[0].toUpperCase();
+                    if (user != null && user.firstName.isNotEmpty) {
+                      avatarLetter = user.firstName[0].toUpperCase();
                     }
+
+                    // Scroll to bottom whenever messages update
+                    _scrollToBottom();
 
                     return Column(
                       children: chatController.messages.map((message) {
@@ -250,7 +268,6 @@ class CoachScreen extends StatelessWidget {
               ),
             ],
           ),
-
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -304,7 +321,7 @@ class CoachScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 10.w),
                   ElevatedButton(
-                    onPressed: () => _sendMessage(context), // 🔹 Use new function
+                    onPressed: () => _sendMessage(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.darkPrimary,
                       padding: EdgeInsets.symmetric(

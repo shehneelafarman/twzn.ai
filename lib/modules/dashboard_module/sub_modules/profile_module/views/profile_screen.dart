@@ -80,9 +80,9 @@ class ProfileScreen extends StatelessWidget {
                     String emailText = 'user@example.com';
 
                     if (user != null) {
-                      if (user.name.isNotEmpty) {
-                        avatarLetter = user.name[0].toUpperCase();
-                        nameText = user.name;
+                      if (user.firstName.isNotEmpty) {
+                        avatarLetter = user.firstName[0].toUpperCase();
+                        nameText = user.firstName;
                       }
                       if (user.email.isNotEmpty) {
                         emailText = user.email;

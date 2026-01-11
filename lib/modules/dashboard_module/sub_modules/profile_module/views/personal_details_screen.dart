@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/personal_details_controller.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/personal_details_model.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/models/user_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/input_field_widget.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/personal_details_widget.dart';
 
@@ -12,7 +12,7 @@ class PersonalDetailsScreen extends StatelessWidget {
   PersonalDetailsScreen({super.key});
 
   final ThemeController themeController = Get.find();
-  final PersonalDetailsController personalDetailCtrl = Get.find();
+  final AuthController authController = Get.find();
 
   // === Basic Information Controllers ===
   final TextEditingController firstNameCtrl = TextEditingController();
@@ -33,8 +33,31 @@ class PersonalDetailsScreen extends StatelessWidget {
   final TextEditingController relationshipCtrl = TextEditingController();
   final TextEditingController contactPhoneCtrl = TextEditingController();
 
+  void _populateFields() {
+    final user = authController.userModel.value;
+    if (user == null) return;
+
+    firstNameCtrl.text = user.firstName;
+    lastNameCtrl.text = user.lastName;
+    dobCtrl.text = user.dob;
+    emailCtrl.text = user.email;
+    phoneCtrl.text = user.phone;
+
+    insuranceProviderCtrl.text = user.insuranceProvider;
+    policyNumberCtrl.text = user.policyNumber;
+    groupNumberCtrl.text = user.groupNumber;
+    memberIdCtrl.text = user.memberId;
+    effectiveDateCtrl.text = user.effectiveDate;
+
+    contactNameCtrl.text = user.contactName;
+    relationshipCtrl.text = user.relationship;
+    contactPhoneCtrl.text = user.contactPhone;
+  }
+
   @override
   Widget build(BuildContext context) {
+    _populateFields();
+
     return Obx(
       () => Scaffold(
         backgroundColor: themeController.background,
@@ -60,7 +83,7 @@ class PersonalDetailsScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                // === Basic Information Section ===
+                // === Basic Information ===
                 PersonalDetailsWidget(
                   title: "Basic Information",
                   children: [
@@ -113,7 +136,7 @@ class PersonalDetailsScreen extends StatelessWidget {
 
                 SizedBox(height: 26.h),
 
-                // === Insurance Information Section ===
+                // === Insurance Information ===
                 PersonalDetailsWidget(
                   title: "Insurance Information",
                   children: [
@@ -166,7 +189,7 @@ class PersonalDetailsScreen extends StatelessWidget {
 
                 SizedBox(height: 26.h),
 
-                // === Emergency Contact Section ===
+                // === Emergency Contact ===
                 PersonalDetailsWidget(
                   title: "Emergency Contact",
                   children: [
@@ -199,21 +222,20 @@ class PersonalDetailsScreen extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: 20.h),
 
-                // === Save Details Button ===
+                // === Save Button ===
                 SizedBox(
                   width: double.infinity,
                   height: 48.h,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF3B82F6),
+                      backgroundColor: const Color(0xFF3B82F6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                     ),
                     onPressed: () {
-                      // validate required fields
                       if (firstNameCtrl.text.isEmpty ||
                           lastNameCtrl.text.isEmpty ||
                           dobCtrl.text.isEmpty ||
@@ -231,25 +253,37 @@ class PersonalDetailsScreen extends StatelessWidget {
                         return;
                       }
 
-                      final model = PersonalDetailsModel(
+                      final existingUser = authController.userModel.value;
+                      if (existingUser == null) return;
+
+                      final updatedUser = UserModel(
+                        uid: existingUser.uid,
+                        email: emailCtrl.text.trim(),
+                        createdAt: existingUser.createdAt,
+
+                        height: existingUser.height,
+                        weight: existingUser.weight,
+                        waist: existingUser.waist,
+                        age: existingUser.age,
+
                         firstName: firstNameCtrl.text.trim(),
                         lastName: lastNameCtrl.text.trim(),
                         dob: dobCtrl.text.trim(),
-                        email: emailCtrl.text.trim(),
                         phone: phoneCtrl.text.trim(),
+
                         insuranceProvider: insuranceProviderCtrl.text.trim(),
                         policyNumber: policyNumberCtrl.text.trim(),
                         groupNumber: groupNumberCtrl.text.trim(),
                         memberId: memberIdCtrl.text.trim(),
                         effectiveDate: effectiveDateCtrl.text.trim(),
+
                         contactName: contactNameCtrl.text.trim(),
                         relationship: relationshipCtrl.text.trim(),
                         contactPhone: contactPhoneCtrl.text.trim(),
                       );
 
-                      personalDetailCtrl.savePersonalDetails(model);
+                      authController.updateUserDetails(updatedUser);
                     },
-
                     child: Text(
                       'Save Details',
                       style: AppTextStyles.caption.copyWith(
@@ -259,6 +293,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 SizedBox(height: 50.h),
               ],
             ),

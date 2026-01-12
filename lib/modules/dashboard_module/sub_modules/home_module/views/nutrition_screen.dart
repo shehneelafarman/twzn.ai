@@ -14,7 +14,9 @@ class NutritionScreen extends StatelessWidget {
   NutritionScreen({super.key});
 
   final ThemeController themeController = Get.find();
-  final HomeNutritionController nutritionController = Get.put(HomeNutritionController());
+  final HomeNutritionController nutritionController = Get.put(
+    HomeNutritionController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,12 @@ class NutritionScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.arrow_back, color: themeController.primary),
                   SizedBox(width: 4.w),
-                  Text('Back', style: AppTextStyles.body.copyWith(color: themeController.primary)),
+                  Text(
+                    'Back',
+                    style: AppTextStyles.body.copyWith(
+                      color: themeController.primary,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -53,9 +60,19 @@ class NutritionScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Nutrition", style: AppTextStyles.title.copyWith(color: themeController.text)),
+              Text(
+                "Nutrition",
+                style: AppTextStyles.title.copyWith(
+                  color: themeController.text,
+                ),
+              ),
               SizedBox(height: 6.h),
-              Text("Track your daily intake", style: AppTextStyles.body.copyWith(color: themeController.textSecondary)),
+              Text(
+                "Track your daily intake",
+                style: AppTextStyles.body.copyWith(
+                  color: themeController.textSecondary,
+                ),
+              ),
               SizedBox(height: 50.h),
 
               // Progress Rings
@@ -68,14 +85,18 @@ class NutritionScreen extends StatelessWidget {
                       title: "calories",
                       value: n?.caloriesConsumed.toString() ?? "0",
                       total: "/ ${n?.totalCalories ?? 2000}",
-                      percent: n != null ? n.caloriesConsumed / n.totalCalories : 0,
+                      percent: n != null
+                          ? n.caloriesConsumed / n.totalCalories
+                          : 0,
                     ),
                     SizedBox(width: 12.w),
                     ProgressRingWidget(
                       title: "protein",
                       value: n?.proteinConsumed.toString() ?? "0",
                       total: "/ ${n?.totalProtein ?? 2000}g",
-                      percent: n != null ? n.proteinConsumed / n.totalProtein : 0,
+                      percent: n != null
+                          ? n.proteinConsumed / n.totalProtein
+                          : 0,
                     ),
                   ],
                 );
@@ -101,25 +122,44 @@ class NutritionScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: Text("+ Add Meal", style: AppTextStyles.bodySemibold.copyWith(color: AppColors.darkText)),
+                  child: Text(
+                    "+ Add Meal",
+                    style: AppTextStyles.bodySemibold.copyWith(
+                      color: AppColors.darkText,
+                    ),
+                  ),
                 ),
               ),
 
               SizedBox(height: 24.h),
-              Text("Today's Meals", style: AppTextStyles.subtitle.copyWith(color: themeController.text)),
+              Text(
+                "Today's Meals",
+                style: AppTextStyles.subtitle.copyWith(
+                  color: themeController.text,
+                ),
+              ),
               SizedBox(height: 12.h),
 
               Obx(() {
                 final meals = nutritionController.nutrition.value?.meals ?? [];
                 if (meals.isEmpty) {
-                  return Text("No meals added yet",
-                      style: AppTextStyles.body.copyWith(color: themeController.textSecondary));
+                  return Text(
+                    "No meals added yet",
+                    style: AppTextStyles.body.copyWith(
+                      color: themeController.textSecondary,
+                    ),
+                  );
                 }
                 return Column(
                   children: meals.map((meal) {
                     final time = meal.timestamp.toDate();
+
+                    // Convert to 12-hour format
+                    final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+                    final amPm = time.hour >= 12 ? 'PM' : 'AM';
+
                     final formattedTime =
-                        "${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}";
+                        "${hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')} $amPm";
                     return MealTileWidget(
                       title: meal.foodItem,
                       time: formattedTime,
@@ -131,7 +171,12 @@ class NutritionScreen extends StatelessWidget {
               }),
 
               SizedBox(height: 18.h),
-              Text("Water Intake", style: AppTextStyles.subtitle.copyWith(color: themeController.text)),
+              Text(
+                "Water Intake",
+                style: AppTextStyles.subtitle.copyWith(
+                  color: themeController.text,
+                ),
+              ),
               SizedBox(height: 12.h),
 
               Obx(() {

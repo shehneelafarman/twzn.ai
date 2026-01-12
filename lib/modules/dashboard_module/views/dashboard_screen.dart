@@ -47,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           backgroundColor: Colors.grey[800],
           currentIndex: dashboardCtrl.currentIndex.value,
           onTap: dashboardCtrl.changeTab,
-          selectedItemColor: AppColors.lightPrimary,
+          selectedItemColor: AppColors.darkPrimary,
           unselectedItemColor: Colors.grey,
           selectedLabelStyle: TextStyle(fontSize: 10.sp),
           unselectedLabelStyle: TextStyle(fontSize: 10.sp),

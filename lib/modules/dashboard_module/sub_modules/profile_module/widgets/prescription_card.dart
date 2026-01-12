@@ -16,7 +16,7 @@ class PrescriptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Only two statuses now
-    Color statusColor = item.status == 'Active' ? AppColors.success : Colors.blue;
+    Color statusColor = item.status == 'Active' ? AppColors.success : AppColors.darkPrimary;
 
     return GestureDetector(
       onTap: () {

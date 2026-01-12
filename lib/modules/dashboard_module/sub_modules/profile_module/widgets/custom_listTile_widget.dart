@@ -36,7 +36,7 @@ class CustomListTileWidget extends StatelessWidget {
                   Icon(
                     leadingIcon,
                     size: 24.sp,
-                    color: AppColors.lightPrimary,
+                    color: AppColors.darkPrimary,
                   ),
                   SizedBox(width: 16.w),
                   Text(

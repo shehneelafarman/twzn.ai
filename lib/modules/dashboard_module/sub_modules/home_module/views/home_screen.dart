@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
-                      dashboardCtrl.currentIndex.value = 2;
+                      dashboardCtrl.currentIndex.value = 4;
                     },
                     child: Obx(
                       () => CircleAvatar(

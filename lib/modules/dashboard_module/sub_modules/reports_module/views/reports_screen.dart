@@ -56,7 +56,7 @@ class ReportsScreen extends StatelessWidget {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? themeController.primary
+                                ? AppColors.darkPrimary
                                 : themeController.surface,
                             borderRadius: BorderRadius.circular(8.r),
                           ),
@@ -64,7 +64,7 @@ class ReportsScreen extends StatelessWidget {
                             "Last 7 Days",
                             style: AppTextStyles.bodySemibold.copyWith(
                               color: isSelected
-                                  ? Colors.white
+                                  ? AppColors.darkText
                                   : themeController.text,
                             ),
                           ),
@@ -84,7 +84,7 @@ class ReportsScreen extends StatelessWidget {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? themeController.primary
+                                ? AppColors.darkPrimary
                                 : themeController.surface,
                             borderRadius: BorderRadius.circular(8.r),
                           ),
@@ -114,7 +114,7 @@ class ReportsScreen extends StatelessWidget {
                     reportController.generateReport();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: themeController.primary,
+                    backgroundColor: AppColors.darkPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.r),
                     ),
@@ -638,7 +638,7 @@ class ReportsScreen extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.trending_up,
-                                color: themeController.primary,
+                                color: AppColors.darkPrimary,
                               ),
                               SizedBox(width: 5.w),
                               Text(
@@ -684,7 +684,7 @@ class ReportsScreen extends StatelessWidget {
                             children: [
                               Icon(
                                 FontAwesomeIcons.robot,
-                                color: themeController.primary,
+                                color: AppColors.darkPrimary,
                                 size: 20.sp,
                               ),
                               SizedBox(width: 10.w),
@@ -747,7 +747,7 @@ class ReportsScreen extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.description,
-                                color: themeController.primary,
+                                color: AppColors.darkPrimary,
                               ),
                               SizedBox(width: 5.w),
                               Text(

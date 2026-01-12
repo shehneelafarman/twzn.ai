@@ -14,7 +14,9 @@ class PrescriptionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeController themeController = Get.find<ThemeController>();
-    final PrescriptionsController controller = Get.put(PrescriptionsController());
+    final PrescriptionsController controller = Get.put(
+      PrescriptionsController(),
+    );
 
     return DefaultTabController(
       length: 2,
@@ -28,12 +30,18 @@ class PrescriptionsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Prescriptions',
-                style: AppTextStyles.title.copyWith(color: themeController.text),
+                style: AppTextStyles.title.copyWith(
+                  color: themeController.text,
+                ),
               ),
             ),
             actions: [
               IconButton(
-                icon: Icon(Icons.close, size: 24.r, color: themeController.text),
+                icon: Icon(
+                  Icons.close,
+                  size: 24.r,
+                  color: themeController.text,
+                ),
                 onPressed: () => Get.back(),
               ),
             ],
@@ -44,10 +52,14 @@ class PrescriptionsScreen extends StatelessWidget {
               indicatorWeight: 2.h,
               tabs: [
                 Tab(
-                  child: Center(child: Text('Requests (${controller.requestsList.length})')),
+                  child: Center(
+                    child: Text('Requests (${controller.requestsList.length})'),
+                  ),
                 ),
                 Tab(
-                  child: Center(child: Text('History (${controller.historyList.length})')),
+                  child: Center(
+                    child: Text('History (${controller.historyList.length})'),
+                  ),
                 ),
               ],
               isScrollable: false,
@@ -59,25 +71,28 @@ class PrescriptionsScreen extends StatelessWidget {
               Stack(
                 children: [
                   Padding(
-                    padding: EdgeInsets.fromLTRB(16.r, 16.r, 16.r, 70.h), // bottom padding for button
+                    padding: EdgeInsets.fromLTRB(
+                      16.r,
+                      16.r,
+                      16.r,
+                      70.h,
+                    ), // bottom padding for button
                     child: controller.isLoading.value
                         ? Center(child: CircularProgressIndicator())
                         : controller.requestsList.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'No Prescription Requests',
-                                  style: TextStyle(color: themeController.text),
-                                ),
-                              )
-                            : ListView.builder(
-                                itemCount: controller.requestsList.length,
-                                itemBuilder: (context, index) {
-                                  final item = controller.requestsList[index];
-                                  return PrescriptionCard(
-                                    item: item,
-                                  );
-                                },
-                              ),
+                        ? Center(
+                            child: Text(
+                              'No Prescription Requests',
+                              style: TextStyle(color: themeController.text),
+                            ),
+                          )
+                        : ListView.builder(
+                            itemCount: controller.requestsList.length,
+                            itemBuilder: (context, index) {
+                              final item = controller.requestsList[index];
+                              return PrescriptionCard(item: item);
+                            },
+                          ),
                   ),
                   // Button inside Requests tab
                   Positioned(
@@ -114,21 +129,19 @@ class PrescriptionsScreen extends StatelessWidget {
                 child: controller.isLoading.value
                     ? Center(child: CircularProgressIndicator())
                     : controller.historyList.isEmpty
-                        ? Center(
-                            child: Text(
-                              'No Prescription History',
-                              style: TextStyle(color: themeController.text),
-                            ),
-                          )
-                        : ListView.builder(
-                            itemCount: controller.historyList.length,
-                            itemBuilder: (context, index) {
-                              final item = controller.historyList[index];
-                              return PrescriptionCard(
-                                item: item,
-                              );
-                            },
-                          ),
+                    ? Center(
+                        child: Text(
+                          'No Prescription History',
+                          style: TextStyle(color: themeController.text),
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: controller.historyList.length,
+                        itemBuilder: (context, index) {
+                          final item = controller.historyList[index];
+                          return PrescriptionCard(item: item);
+                        },
+                      ),
               ),
             ],
           ),

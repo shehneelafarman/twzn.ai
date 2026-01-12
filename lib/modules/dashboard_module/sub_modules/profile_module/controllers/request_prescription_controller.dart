@@ -27,7 +27,6 @@ class RequestPrescriptionController extends GetxController {
           .add({
             ...model.toMap(),
             'userId': user.uid,
-            'status': 'pending', // pending / approved / rejected
             'createdAt': FieldValue.serverTimestamp(),
           });
 

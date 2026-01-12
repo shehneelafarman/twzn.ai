@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
@@ -9,60 +10,65 @@ class PrescriptionsController extends GetxController {
 
   RxList<PrescriptionRequestModel> requestsList = <PrescriptionRequestModel>[].obs;
   RxList<PrescriptionRequestModel> historyList = <PrescriptionRequestModel>[].obs;
-  RxBool isLoading = false.obs;
+  RxBool isLoading = true.obs;
+
+  StreamSubscription? _subscription;
 
   @override
   void onInit() {
     super.onInit();
-    fetchPrescriptions();
+    _listenToPrescriptions();
   }
-Future<void> fetchPrescriptions() async {
-  try {
-    isLoading.value = true;
+
+  void _listenToPrescriptions() {
     final user = _auth.currentUser;
     if (user == null) return;
 
-    final snapshot = await _firestore
+    // Listen to real-time updates
+    _subscription = _firestore
         .collection('users')
         .doc(user.uid)
         .collection('prescription_requests')
         .orderBy('createdAt', descending: true)
-        .get();
+        .snapshots()
+        .listen((snapshot) {
+      final now = DateTime.now();
+      List<PrescriptionRequestModel> requests = [];
+      List<PrescriptionRequestModel> history = [];
 
-    final now = DateTime.now();
+      for (var doc in snapshot.docs) {
+        final model = PrescriptionRequestModel.fromMap(doc.data());
 
-    List<PrescriptionRequestModel> requests = [];
-    List<PrescriptionRequestModel> history = [];
+        final expiryDate = DateTime.tryParse(model.prescriptionExpiryDate) ?? now;
+        final cycleDate = DateTime.tryParse(model.prescriptionCycleDate) ?? now;
 
-    for (var doc in snapshot.docs) {
-      final model = PrescriptionRequestModel.fromMap(doc.data());
-
-      // Parse dates
-      final expiryDate = DateTime.tryParse(model.prescriptionExpiryDate) ?? now;
-      final cycleDate = DateTime.tryParse(model.prescriptionCycleDate) ?? now;
-
-      if (expiryDate.isAfter(now)) {
-        // Requests tab logic
-        if (now.isBefore(cycleDate) || now.isAtSameMomentAs(cycleDate)) {
-          model.status = 'Active';
+        if (expiryDate.isAfter(now)) {
+          // Requests tab
+          if (now.isBefore(cycleDate) || now.isAtSameMomentAs(cycleDate)) {
+            model.status = 'Active';
+          } else {
+            model.status = 'Refill';
+          }
+          requests.add(model);
         } else {
-          model.status = 'Refill';
+          // History tab
+          history.add(model);
         }
-        requests.add(model);
-      } else {
-        // Expired or today => History Tab
-        history.add(model);
       }
-    }
 
-    // Update lists
-    requestsList.value = requests;
-    historyList.value = history;
-  } catch (e) {
-    Get.snackbar('Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
-  } finally {
-    isLoading.value = false;
+      // Update the lists
+      requestsList.value = requests;
+      historyList.value = history;
+      isLoading.value = false;
+    }, onError: (e) {
+      Get.snackbar('Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+      isLoading.value = false;
+    });
   }
-}
 
+  @override
+  void onClose() {
+    _subscription?.cancel(); // Cancel subscription to avoid memory leaks
+    super.onClose();
+  }
 }

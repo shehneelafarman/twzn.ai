@@ -1,37 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/widgets/add_meal_dialog.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/widgets/water_intake_card.dart';
 import '../widgets/progress_ring_widget.dart';
 import '../widgets/meal_tile_widget.dart';
+import '../controllers/home_nutrition_controller.dart';
 
 class NutritionScreen extends StatelessWidget {
   NutritionScreen({super.key});
+
   final ThemeController themeController = Get.find();
+  final HomeNutritionController nutritionController = Get.put(HomeNutritionController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: themeController.background,
-      // App bar
       appBar: AppBar(
         backgroundColor: themeController.background,
         automaticallyImplyLeading: false,
-        toolbarHeight: 100.h, // increase AppBar height
+        toolbarHeight: 100.h,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(height: 10.h),
             TextButton(
-              onPressed: () {
-                Get.back();
-              },
+              onPressed: () => Get.back(),
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
                 minimumSize: Size.zero,
@@ -41,66 +40,49 @@ class NutritionScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.arrow_back, color: themeController.primary),
                   SizedBox(width: 4.w),
-                  Text(
-                    'Back',
-                    style: AppTextStyles.body.copyWith(
-                      color: themeController.primary,
-                    ),
-                  ),
+                  Text('Back', style: AppTextStyles.body.copyWith(color: themeController.primary)),
                 ],
               ),
             ),
           ],
         ),
       ),
-
-      // body section
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
-              Text(
-                "Nutrition",
-                style: AppTextStyles.title.copyWith(
-                  color: themeController.text,
-                ),
-              ),
+              Text("Nutrition", style: AppTextStyles.title.copyWith(color: themeController.text)),
               SizedBox(height: 6.h),
-              Text(
-                "Track your daily intake",
-                style: AppTextStyles.body.copyWith(
-                  color: themeController.textSecondary,
-                ),
-              ),
-
+              Text("Track your daily intake", style: AppTextStyles.body.copyWith(color: themeController.textSecondary)),
               SizedBox(height: 50.h),
 
               // Progress Rings
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ProgressRingWidget(
-                    title: "calories",
-                    value: "1450",
-                    total: "/ 2000",
-                    percent: 0.72,
-                  ),
-                  SizedBox(width: 12.w),
-                  ProgressRingWidget(
-                    title: "protein",
-                    value: "73",
-                    total: "/ 80g",
-                    percent: 0.91,
-                  ),
-                ],
-              ),
+              Obx(() {
+                final n = nutritionController.nutrition.value;
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ProgressRingWidget(
+                      title: "calories",
+                      value: n?.caloriesConsumed.toString() ?? "0",
+                      total: "/ ${n?.totalCalories ?? 2000}",
+                      percent: n != null ? n.caloriesConsumed / n.totalCalories : 0,
+                    ),
+                    SizedBox(width: 12.w),
+                    ProgressRingWidget(
+                      title: "protein",
+                      value: n?.proteinConsumed.toString() ?? "0",
+                      total: "/ ${n?.totalProtein ?? 2000}g",
+                      percent: n != null ? n.proteinConsumed / n.totalProtein : 0,
+                    ),
+                  ],
+                );
+              }),
 
               SizedBox(height: 50.h),
 
-              // Add Meal Button
               SizedBox(
                 width: double.infinity,
                 height: 52.h,
@@ -111,71 +93,55 @@ class NutritionScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                   ),
-                  onPressed: () {},
-                  child: Text(
-                    "+ Add Meal",
-                    style: AppTextStyles.bodySemibold.copyWith(
-                      color: AppColors.darkText,
-                    ),
-                  ),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (_) => AddMealDialog(
+                        onAddMeal: (meal) => nutritionController.addMeal(meal),
+                      ),
+                    );
+                  },
+                  child: Text("+ Add Meal", style: AppTextStyles.bodySemibold.copyWith(color: AppColors.darkText)),
                 ),
               ),
 
               SizedBox(height: 24.h),
-
-              // Today's Meals Title
-              Text(
-                "Today's Meals",
-                style: AppTextStyles.subtitle.copyWith(
-                  color: themeController.text,
-                ),
-              ),
-
+              Text("Today's Meals", style: AppTextStyles.subtitle.copyWith(color: themeController.text)),
               SizedBox(height: 12.h),
 
-              // Meals List (just Column, no ListView)
-              Column(
-                children: [
-                  MealTileWidget(
-                    title: "Oatmeal with berries",
-                    time: "8:00 AM",
-                    calories: "320 cal",
-                    protein: "12g protein",
-                  ),
-                  MealTileWidget(
-                    title: "Grilled chicken salad",
-                    time: "12:30 PM",
-                    calories: "450 cal",
-                    protein: "35g protein",
-                  ),
-                  MealTileWidget(
-                    title: "Greek yogurt",
-                    time: "3:00 PM",
-                    calories: "150 cal",
-                    protein: "15g protein",
-                  ),
-                  MealTileWidget(
-                    title: "Salmon with vegetables",
-                    time: "7:00 PM",
-                    calories: "530 cal",
-                    protein: "42g protein",
-                  ),
-                ],
-              ),
+              Obx(() {
+                final meals = nutritionController.nutrition.value?.meals ?? [];
+                if (meals.isEmpty) {
+                  return Text("No meals added yet",
+                      style: AppTextStyles.body.copyWith(color: themeController.textSecondary));
+                }
+                return Column(
+                  children: meals.map((meal) {
+                    final time = meal.timestamp.toDate();
+                    final formattedTime =
+                        "${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}";
+                    return MealTileWidget(
+                      title: meal.foodItem,
+                      time: formattedTime,
+                      calories: "${meal.calories} cal",
+                      protein: "${meal.protein}g protein",
+                    );
+                  }).toList(),
+                );
+              }),
 
               SizedBox(height: 18.h),
-
-              // Water Intake Title
-              Text(
-                "Water Intake",
-                style: AppTextStyles.subtitle.copyWith(
-                  color: themeController.text,
-                ),
-              ),
-
+              Text("Water Intake", style: AppTextStyles.subtitle.copyWith(color: themeController.text)),
               SizedBox(height: 12.h),
 
-              WaterIntakeCard(currentGlasses: 6, totalGlasses: 8),
+              Obx(() {
+                final n = nutritionController.nutrition.value;
+                return WaterIntakeCard(
+                  currentGlasses: n?.waterTaken ?? 0,
+                  totalGlasses: n?.totalGlasses ?? 8,
+                  onAdd: () => nutritionController.addWater(),
+                );
+              }),
 
               SizedBox(height: 50.h),
             ],

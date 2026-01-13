@@ -10,6 +10,7 @@ import '../controllers/add_meal_controller.dart';
 
 class AddMealDialog extends StatelessWidget {
   final Function(MealModel) onAddMeal;
+
   AddMealDialog({super.key, required this.onAddMeal});
 
   final AddMealController controller = Get.put(AddMealController());
@@ -19,8 +20,10 @@ class AddMealDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: themeController.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-      child: Container(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Padding(
         padding: EdgeInsets.all(20.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -32,16 +35,19 @@ class AddMealDialog extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20.h),
+
+            /// 🥗 Meal Type Dropdown
             Obx(
               () => SizedBox(
-                height: 50.h, // set height
+                height: 50.h,
                 child: DropdownButtonFormField<String>(
                   value: controller.selectedMealType.value.isEmpty
                       ? null
                       : controller.selectedMealType.value,
                   decoration: InputDecoration(
                     labelText: "Meal Type",
-                    labelStyle: TextStyle(color: AppColors.lightTextSecondary),
+                    labelStyle:
+                        TextStyle(color: AppColors.lightTextSecondary),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -49,75 +55,78 @@ class AddMealDialog extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
                         color: AppColors.lightTextSecondary,
-                        width: 1,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
                         color: AppColors.darkPrimary,
-                        width: 1,
                       ),
                     ),
-                    floatingLabelStyle: TextStyle(color: AppColors.darkPrimary),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                    floatingLabelStyle:
+                        TextStyle(color: AppColors.darkPrimary),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 12),
                   ),
-
-                  // Selected value text style
-                  style: TextStyle(
-                    color: themeController.text, // ✅ selected value color
-                  ),
-
+                  style: TextStyle(color: themeController.text),
                   items: controller.mealTypes.map((type) {
                     return DropdownMenuItem<String>(
                       value: type,
                       child: Text(
                         type,
                         style: TextStyle(
-                          color: controller.selectedMealType.value == type
-                              ? themeController
-                                    .text // ✅ selected item text color
-                              : AppColors
-                                    .lightTextSecondary, // unselected items
+                          color:
+                              controller.selectedMealType.value == type
+                                  ? themeController.text
+                                  : AppColors.lightTextSecondary,
                         ),
                       ),
                     );
                   }).toList(),
-
-                  onChanged: (value) => controller.setMealType(value!),
+                  onChanged: (value) =>
+                      controller.setMealType(value!),
                 ),
               ),
             ),
 
             SizedBox(height: 12.h),
+
             _buildField(
               controller: controller.foodItemController,
               label: "Food Item",
             ),
+
             SizedBox(height: 12.h),
+
             _buildField(
               controller: controller.caloriesController,
               label: "Calories",
               keyboardType: TextInputType.number,
             ),
+
             SizedBox(height: 12.h),
+
             _buildField(
               controller: controller.proteinController,
               label: "Protein (g)",
               keyboardType: TextInputType.number,
             ),
+
             SizedBox(height: 20.h),
+
+            /// 🔘 Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
                   onPressed: () {
-                    Get.back();
-                    Get.delete<AddMealController>();
+                    controller.clearFields(); // clear inputs
+                    Get.back();               // close dialog
                   },
                   child: Text(
                     "Cancel",
-                    style: TextStyle(color: AppColors.darkTextSecondary),
+                    style:
+                        TextStyle(color: AppColors.darkTextSecondary),
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -130,15 +139,21 @@ class AddMealDialog extends StatelessWidget {
                   ),
                   onPressed: () {
                     if (!controller.validate()) return;
+
                     final meal = MealModel(
                       mealType: controller.selectedMealType.value,
                       foodItem: controller.foodItemController.text,
-                      calories: int.parse(controller.caloriesController.text),
-                      protein: int.parse(controller.proteinController.text),
+                      calories: int.parse(
+                          controller.caloriesController.text),
+                      protein: int.parse(
+                          controller.proteinController.text),
                       timestamp: Timestamp.now(),
                     );
-                    onAddMeal(meal); // Send meal to controller
+
+                    onAddMeal(meal);
+                    controller.clearFields(); // optional
                     Get.back();
+                    Get.delete<AddMealController>();
                   },
                   child: Text(
                     "Add",
@@ -159,42 +174,34 @@ class AddMealDialog extends StatelessWidget {
     TextInputType keyboardType = TextInputType.text,
   }) {
     return SizedBox(
-      height: 50.h, // set fixed height
+      height: 50.h,
       child: TextField(
         controller: controller,
         keyboardType: keyboardType,
         style: TextStyle(
-          color: themeController.text, // text color for typed input
+          color: themeController.text,
           fontSize: 16.sp,
         ),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: TextStyle(color: AppColors.lightTextSecondary),
-
-          // Default border
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-
-          // Border when not focused
+          labelStyle:
+              TextStyle(color: AppColors.lightTextSecondary),
+          border:
+              OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.lightTextSecondary,
-              width: 1,
-            ),
+            borderSide:
+                BorderSide(color: AppColors.lightTextSecondary),
           ),
-
-          // Border when focused
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.darkPrimary, // focus color
-              width: 1,
-            ),
+            borderSide:
+                BorderSide(color: AppColors.darkPrimary),
           ),
-
-          // Label color when focused
-          floatingLabelStyle: TextStyle(color: AppColors.darkPrimary),
-          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          floatingLabelStyle:
+              TextStyle(color: AppColors.darkPrimary),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         ),
       ),
     );

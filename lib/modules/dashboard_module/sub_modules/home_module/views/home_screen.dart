@@ -12,6 +12,8 @@ import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/mood_tracker_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/views/nutrition_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/home_module/widgets/quick_actions_cards.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/services/prescription_tracking_service.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
@@ -20,6 +22,8 @@ class HomeScreen extends StatelessWidget {
   // final ReportController reportController = Get.find();
   final AuthController authCtrl = Get.find();
   final DashboardController dashboardCtrl = Get.find<DashboardController>();
+  final PrescriptionTrackingService trackingService =
+      PrescriptionTrackingService();
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +68,8 @@ class HomeScreen extends StatelessWidget {
                         child: Text(
                           // reactive first letter of username
                           authCtrl.userModel.value?.firstName.isNotEmpty == true
-                              ? authCtrl.userModel.value!.firstName[0].toUpperCase()
+                              ? authCtrl.userModel.value!.firstName[0]
+                                    .toUpperCase()
                               : 'U',
                           style: TextStyle(
                             color: AppColors.darkText,
@@ -216,16 +221,17 @@ class HomeScreen extends StatelessWidget {
 
               SizedBox(height: 24.h),
 
-              // Today's Progress Title
+              // Today's Progress
+              // Today's Progress
               Text(
                 "Today's Progress",
                 style: AppTextStyles.subtitle.copyWith(
                   color: themeController.text,
                 ),
               ),
-
               SizedBox(height: 12.h),
 
+              // Main Medication Container
               Container(
                 padding: EdgeInsets.all(16.w),
                 decoration: BoxDecoration(
@@ -241,7 +247,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
@@ -258,44 +264,101 @@ class HomeScreen extends StatelessWidget {
                             color: AppColors.lightPrimary,
                           ),
                         ),
-                        SizedBox(width: 10.w),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Medication",
-                              style: AppTextStyles.bodySemibold.copyWith(
-                                color: themeController.text,
-                              ),
-                            ),
-                            Text(
-                              "✔ Taken at 08:30 AM",
-                              style: AppTextStyles.caption.copyWith(
-                                color: themeController.text,
-                              ),
-                            ),
-                          ],
+                        SizedBox(width: 12.w),
+                        Text(
+                          "Medications",
+                          style: AppTextStyles.bodySemibold.copyWith(
+                            color: themeController.text,
+                          ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 12.h),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 25.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: themeController.background,
-                        borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.08),
-                            blurRadius: 12,
-                            spreadRadius: 2,
-                            offset: Offset(2, 2),
-                          ),
-                        ],
-                      ),
+                    SizedBox(height: 16.h),
+
+                    // Medication Cards List
+                    StreamBuilder<List<PrescriptionTrackingModel>>(
+                      stream: trackingService.fetchTodayMedications(),
+                      builder: (context, snapshot) {
+                        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                          return Center(
+                            child: Text(
+                              "No medications taken yet",
+                              style: AppTextStyles.body.copyWith(
+                                color: themeController.textSecondary,
+                              ),
+                            ),
+                          );
+                        }
+
+                        final meds = snapshot.data!;
+
+                        return Column(
+                          children: meds.map((med) {
+                            final isTaken = med.status == 'taken';
+                            return Container(
+                              margin: EdgeInsets.only(bottom: 12.h),
+                              padding: EdgeInsets.all(16.w),
+                              decoration: BoxDecoration(
+                                color: themeController.background,
+                                borderRadius: BorderRadius.circular(16.r),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 8,
+                                    spreadRadius: 16,
+                                    offset: Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 40.h,
+                                    width: 40.w,
+                                    decoration: BoxDecoration(
+                                      color: isTaken
+                                          ? AppColors.success.withOpacity(0.2)
+                                          : Colors.grey.withOpacity(0.2),
+                                      borderRadius: BorderRadius.circular(12.r),
+                                    ),
+                                    child: Icon(
+                                      FontAwesomeIcons.pills,
+                                      size: 20.sp,
+                                      color: isTaken
+                                          ? AppColors.success
+                                          : Colors.grey,
+                                    ),
+                                  ),
+                                  SizedBox(width: 12.w),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        med.medicationName,
+                                        style: AppTextStyles.bodySemibold
+                                            .copyWith(
+                                              color: themeController.text,
+                                            ),
+                                      ),
+                                      Text(
+                                        med.lastTakenTime!.isNotEmpty
+                                            ? "Taken at ${med.lastTakenTime}"
+                                            : "Not taken yet",
+                                        style: AppTextStyles.caption.copyWith(
+                                          color: isTaken
+                                              ? AppColors.success
+                                              : themeController.textSecondary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        );
+                      },
                     ),
                   ],
                 ),

@@ -20,51 +20,69 @@ class PrescriptionsController extends GetxController {
     _listenToPrescriptions();
   }
 
-  void _listenToPrescriptions() {
-    final user = _auth.currentUser;
-    if (user == null) return;
+ void _listenToPrescriptions() {
+  final user = _auth.currentUser;
+  if (user == null) return;
 
-    // Listen to real-time updates
-    _subscription = _firestore
-        .collection('users')
-        .doc(user.uid)
-        .collection('prescription_requests')
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .listen((snapshot) {
-      final now = DateTime.now();
-      List<PrescriptionRequestModel> requests = [];
-      List<PrescriptionRequestModel> history = [];
+  _subscription = _firestore
+      .collection('users')
+      .doc(user.uid)
+      .collection('prescription_requests')
+      .orderBy('createdAt', descending: true)
+      .snapshots()
+      .listen((snapshot) async {
+    final now = DateTime.now();
+    List<PrescriptionRequestModel> requests = [];
+    List<PrescriptionRequestModel> history = [];
 
-      for (var doc in snapshot.docs) {
-        final model = PrescriptionRequestModel.fromMap(doc.data());
+    for (var doc in snapshot.docs) {
+      final model = PrescriptionRequestModel.fromMap(doc.data());
 
-        final expiryDate = DateTime.tryParse(model.prescriptionExpiryDate) ?? now;
-        final cycleDate = DateTime.tryParse(model.prescriptionCycleDate) ?? now;
+      final expiryDate =
+          DateTime.tryParse(model.prescriptionExpiryDate) ?? now;
+      final cycleDate = DateTime.tryParse(model.prescriptionCycleDate) ?? now;
 
-        if (expiryDate.isAfter(now)) {
-          // Requests tab
-          if (now.isBefore(cycleDate) || now.isAtSameMomentAs(cycleDate)) {
-            model.status = 'Active';
-          } else {
-            model.status = 'Refill';
-          }
-          requests.add(model);
+      String newStatus;
+
+      if (expiryDate.isAfter(now)) {
+        // Requests tab
+        if (now.isBefore(cycleDate) || now.isAtSameMomentAs(cycleDate)) {
+          newStatus = 'Active';
         } else {
-          // History tab
-          history.add(model);
+          newStatus = 'Refill';
         }
+        requests.add(model);
+      } else {
+        // History tab
+        newStatus = 'Expired';
+        history.add(model);
       }
 
-      // Update the lists
-      requestsList.value = requests;
-      historyList.value = history;
-      isLoading.value = false;
-    }, onError: (e) {
-      Get.snackbar('Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
-      isLoading.value = false;
-    });
-  }
+      // Only update Firestore if status has changed
+      if (model.status != newStatus) {
+        model.status = newStatus;
+        try {
+          await _firestore
+              .collection('users')
+              .doc(user.uid)
+              .collection('prescription_requests')
+              .doc(doc.id)
+              .update({'status': newStatus});
+        } catch (e) {
+          print('Failed to update status in Firestore: $e');
+        }
+      }
+    }
+
+    requestsList.value = requests;
+    historyList.value = history;
+    isLoading.value = false;
+  }, onError: (e) {
+    Get.snackbar('Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+    isLoading.value = false;
+  });
+}
+
 
   @override
   void onClose() {

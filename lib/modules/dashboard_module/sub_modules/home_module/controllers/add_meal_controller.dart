@@ -39,6 +39,14 @@ class AddMealController extends GetxController {
     return true;
   }
 
+  /// ✅ Clear all fields (used on Cancel)
+  void clearFields() {
+    foodItemController.clear();
+    caloriesController.clear();
+    proteinController.clear();
+    selectedMealType.value = "";
+  }
+
   void submitMeal() {
     if (!validate()) return;
 
@@ -48,6 +56,16 @@ class AddMealController extends GetxController {
     print("Calories: ${caloriesController.text}");
     print("Protein: ${proteinController.text}");
 
+    clearFields(); // ✅ clear after submit
     Get.back();
+  }
+
+  /// ✅ Proper cleanup
+  @override
+  void onClose() {
+    foodItemController.dispose();
+    caloriesController.dispose();
+    proteinController.dispose();
+    super.onClose();
   }
 }

@@ -36,6 +36,7 @@ class PrescriptionDetailsDialog extends StatelessWidget {
               SizedBox(height: 8.h),
               // Medication Name + Status
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Text(
@@ -45,7 +46,6 @@ class PrescriptionDetailsDialog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Spacer(),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [

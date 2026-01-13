@@ -28,23 +28,23 @@ class AuthController extends GetxController {
     String firstName, // replaced 'name' with 'firstName'
     String email,
     String password,
+    String? heightStr,
     String? weightStr,
     String? waistStr,
-    String? heightStr,
     String? ageStr,
   ) async {
     try {
       isLoading.value = true;
 
       // Convert input strings to numbers safely
+      double? height = heightStr != null && heightStr.isNotEmpty
+          ? double.tryParse(heightStr)
+          : null;
       double? weight = weightStr != null && weightStr.isNotEmpty
           ? double.tryParse(weightStr)
           : null;
       double? waist = waistStr != null && waistStr.isNotEmpty
           ? double.tryParse(waistStr)
-          : null;
-      double? height = heightStr != null && heightStr.isNotEmpty
-          ? double.tryParse(heightStr)
           : null;
       int? age = ageStr != null && ageStr.isNotEmpty
           ? int.tryParse(ageStr)

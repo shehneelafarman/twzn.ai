@@ -18,7 +18,7 @@ class PrescriptionRequestModel {
   String prescriptionCycleDate;
 
   /// Status for requests tab
-  String status; // Active / Refill / Pending etc.
+  String status; // Active / Refill
 
   PrescriptionRequestModel({
     required this.medicationName,

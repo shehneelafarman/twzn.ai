@@ -6,6 +6,7 @@ import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/auth_module/controllers/auth_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/device_sync_screen.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/medication_schedule.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/views/notifications_screen.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/custom_listTile_widget.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/profile_data_widget.dart';
@@ -24,6 +25,8 @@ class ProfileScreen extends StatelessWidget {
     return Obx(
       () => Scaffold(
         backgroundColor: themeController.background,
+
+        // AppBar
         appBar: AppBar(
           backgroundColor: themeController.background,
           automaticallyImplyLeading: false,
@@ -46,6 +49,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ],
         ),
+
         body: Padding(
           padding: EdgeInsets.all(20.w),
           child: SingleChildScrollView(
@@ -175,7 +179,9 @@ class ProfileScreen extends StatelessWidget {
                   CustomListTileWidget(
                     leadingIcon: Icons.medical_services,
                     text: "Medication Schedule",
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.to(() => MedicationSchedule());
+                    },
                   ),
                   Divider(color: themeController.text, thickness: 1, height: 1),
                   CustomListTileWidget(

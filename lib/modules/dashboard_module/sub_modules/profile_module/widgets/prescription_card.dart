@@ -16,7 +16,9 @@ class PrescriptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Only two statuses now
-    Color statusColor = item.status == 'Active' ? AppColors.success : AppColors.darkPrimary;
+    Color statusColor = item.status == 'Active'
+        ? AppColors.success
+        : AppColors.darkPrimary;
 
     return GestureDetector(
       onTap: () {
@@ -29,19 +31,24 @@ class PrescriptionCard extends StatelessWidget {
       child: Card(
         color: themeController.surface,
         margin: EdgeInsets.symmetric(vertical: 8.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
         child: Padding(
           padding: EdgeInsets.all(16.r),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     item.medicationName,
-                    style: AppTextStyles.subtitle.copyWith(color: themeController.text),
+                    style: AppTextStyles.subtitle.copyWith(
+                      color: themeController.text,
+                    ),
                   ),
-                  Spacer(),
+
                   Text(
                     ' ${item.status}',
                     style: AppTextStyles.body.copyWith(
@@ -54,56 +61,86 @@ class PrescriptionCard extends StatelessWidget {
               SizedBox(height: 4.h),
               Row(
                 children: [
-                  Text('Dosage:', style: AppTextStyles.caption.copyWith(color: themeController.text)),
+                  Text(
+                    'Dosage:',
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                    ),
+                  ),
                   SizedBox(width: 3.w),
-                  Text(item.dosage,
-                      style: AppTextStyles.caption.copyWith(
-                        color: themeController.text,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  Text(
+                    item.dosage,
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ],
               ),
               Row(
                 children: [
-                  Text('Quantity:', style: AppTextStyles.caption.copyWith(color: themeController.text)),
+                  Text(
+                    'Quantity:',
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                    ),
+                  ),
                   SizedBox(width: 3.w),
-                  Text(item.quantity,
-                      style: AppTextStyles.caption.copyWith(
-                        color: themeController.text,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  Text(
+                    item.quantity,
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ],
               ),
               Row(
                 children: [
-                  Text('Refills:', style: AppTextStyles.caption.copyWith(color: themeController.text)),
+                  Text(
+                    'Refills:',
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                    ),
+                  ),
                   SizedBox(width: 3.w),
-                  Text(item.refills,
-                      style: AppTextStyles.caption.copyWith(
-                        color: themeController.text,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  Text(
+                    item.refills,
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ],
               ),
               Row(
                 children: [
-                  Text('Doctor:', style: AppTextStyles.caption.copyWith(color: themeController.text)),
+                  Text(
+                    'Doctor:',
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                    ),
+                  ),
                   SizedBox(width: 3.w),
-                  Text(item.doctorName,
-                      style: AppTextStyles.caption.copyWith(
-                        color: themeController.text,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  Text(
+                    item.doctorName,
+                    style: AppTextStyles.caption.copyWith(
+                      color: themeController.text,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text(item.createdDate,
-                      style: AppTextStyles.body.copyWith(
-                        color: AppColors.darkTextSecondary,
-                        fontSize: 12.sp,
-                      )),
+                  Text(
+                    item.createdDate,
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.darkTextSecondary,
+                      fontSize: 12.sp,
+                    ),
+                  ),
                 ],
               ),
             ],

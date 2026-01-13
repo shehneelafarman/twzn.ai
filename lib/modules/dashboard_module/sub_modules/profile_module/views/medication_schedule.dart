@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 import '../services/prescription_tracking_service.dart';
@@ -103,7 +104,7 @@ class MedicationSchedule extends StatelessWidget {
                                     Text(
                                       med.medicationName,
                                       style: AppTextStyles.subtitle.copyWith(
-                                        color: themeController.primary,
+                                        color: AppColors.darkPrimary,
                                       ),
                                     ),
                                     SizedBox(height: 4.h),
@@ -126,7 +127,7 @@ class MedicationSchedule extends StatelessWidget {
                                         : 'Not Taken',
                                     style: AppTextStyles.body.copyWith(
                                       color: med.status == 'taken'
-                                          ? Colors.green
+                                          ? AppColors.success
                                           : Colors.grey,
                                     ),
                                   ),
@@ -136,7 +137,7 @@ class MedicationSchedule extends StatelessWidget {
                                     onChanged: (val) async {
                                       await trackingService.toggleStatus(med);
                                     },
-                                    activeColor: themeController.primary,
+                                    activeColor: AppColors.darkPrimary,
                                   ),
                                 ],
                               ),

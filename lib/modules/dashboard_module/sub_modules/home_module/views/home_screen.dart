@@ -334,6 +334,7 @@ class HomeScreen extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
+                                      // Row for medication name and time on opposite sides
                                       Text(
                                         med.medicationName,
                                         style: AppTextStyles.bodySemibold
@@ -341,15 +342,50 @@ class HomeScreen extends StatelessWidget {
                                               color: themeController.text,
                                             ),
                                       ),
-                                      Text(
-                                        med.lastTakenTime!.isNotEmpty
-                                            ? "Taken at ${med.lastTakenTime}"
-                                            : "Not taken yet",
-                                        style: AppTextStyles.caption.copyWith(
-                                          color: isTaken
-                                              ? AppColors.success
-                                              : themeController.textSecondary,
-                                        ),
+
+                                      SizedBox(height: 4.h),
+
+                                      // Row for status (tick + time + Taken or Not taken yet)
+                                      Row(
+                                        children: [
+                                          if (isTaken) ...[
+                                            Icon(
+                                              Icons.check_circle,
+                                              size: 16.sp,
+                                              color: AppColors.success,
+                                            ),
+                                            SizedBox(width: 6.w),
+                                            Text(
+                                              "Taken",
+                                              style: AppTextStyles.caption
+                                                  .copyWith(
+                                                    color: AppColors.success,
+                                                  ),
+                                            ),
+                                            Text(" • "),
+                                            // Display lastTakenTime in 12-hour format on the right
+                                            Text(
+                                              med.lastTakenTime!.isNotEmpty
+                                                  ? trackingService
+                                                        .formatTo12Hour(
+                                                          med.lastTakenTime!,
+                                                        )
+                                                  : '',
+                                              style: AppTextStyles.caption.copyWith(
+                                                color: Colors
+                                                    .grey, // grey color for time
+                                              ),
+                                            ),
+                                          ] else
+                                            Text(
+                                              "Not taken yet",
+                                              style: AppTextStyles.caption
+                                                  .copyWith(
+                                                    color: themeController
+                                                        .textSecondary,
+                                                  ),
+                                            ),
+                                        ],
                                       ),
                                     ],
                                   ),

@@ -7,6 +7,20 @@ class PrescriptionTrackingService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
+  String formatTo12Hour(String time24) {
+    if (time24.isEmpty) return '';
+    try {
+      final parts = time24.split(':');
+      int hour = int.parse(parts[0]);
+      final minute = parts[1];
+      final period = hour >= 12 ? 'PM' : 'AM';
+      hour = hour % 12 == 0 ? 12 : hour % 12;
+      return '$hour:$minute $period';
+    } catch (e) {
+      return time24; // fallback
+    }
+  }
+
   /// Fetch today's medications and keep tracking in sync with prescription_requests
   Stream<List<PrescriptionTrackingModel>> fetchTodayMedications() {
     final user = _auth.currentUser;
@@ -33,11 +47,13 @@ class PrescriptionTrackingService {
       Map<String, PrescriptionTrackingModel> trackingMap = {};
 
       if (trackingSnapshot.exists && trackingSnapshot.data() != null) {
-        final medsMap =
-            Map<String, dynamic>.from(trackingSnapshot.get('medications') ?? {});
+        final medsMap = Map<String, dynamic>.from(
+          trackingSnapshot.get('medications') ?? {},
+        );
         medsMap.forEach((key, value) {
-          trackingMap[key] =
-              PrescriptionTrackingModel.fromMap(Map<String, dynamic>.from(value));
+          trackingMap[key] = PrescriptionTrackingModel.fromMap(
+            Map<String, dynamic>.from(value),
+          );
         });
       }
 
@@ -87,7 +103,9 @@ class PrescriptionTrackingService {
         medsToSave[key] = value.toMap();
       });
 
-      await trackingDocRef.set({'medications': medsToSave}, SetOptions(merge: true));
+      await trackingDocRef.set({
+        'medications': medsToSave,
+      }, SetOptions(merge: true));
 
       // 3️⃣ Return list
       return trackingMap.values.toList();
@@ -106,13 +124,13 @@ class PrescriptionTrackingService {
         .collection('prescription_tracking')
         .doc(today);
 
-    med.status = med.status == 'taken' ? 'not taken' : 'taken';
-    med.lastTakenTime = _getCurrentTime();
+    final isTaken = med.status == 'taken';
+
+    med.status = isTaken ? 'not taken' : 'taken';
+    med.lastTakenTime = isTaken ? '' : _getCurrentTime();
 
     await docRef.set({
-      'medications': {
-        med.medicationId: med.toMap(),
-      }
+      'medications': {med.medicationId: med.toMap()},
     }, SetOptions(merge: true));
   }
 

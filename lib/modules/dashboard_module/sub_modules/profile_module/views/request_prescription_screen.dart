@@ -32,6 +32,12 @@ class RequestPrescriptionScreen extends StatelessWidget {
   // === Additional Notes Controller ===
   final TextEditingController additionalNotesCtrl = TextEditingController();
 
+  String capitalizeFirstLetter(String text) {
+  if (text.isEmpty) return '';
+  return text[0].toUpperCase() + text.substring(1);
+}
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -240,7 +246,7 @@ class RequestPrescriptionScreen extends StatelessWidget {
                     }
 
                     final model = PrescriptionRequestModel(
-                      medicationName: medicationNameCtrl.text.trim(),
+                       medicationName: capitalizeFirstLetter(medicationNameCtrl.text.trim()), 
                       dosage: dosageCtrl.text.trim(),
                       quantity: quantityCtrl.text.trim(),
                       refills: refillsCtrl.text.trim(),

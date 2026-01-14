@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
-import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 import '../models/prescription_request_model.dart';
 
 class RequestPrescriptionController extends GetxController {

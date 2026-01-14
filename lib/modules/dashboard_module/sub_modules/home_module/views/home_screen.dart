@@ -334,7 +334,7 @@ class HomeScreen extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      // Row for medication name and time on opposite sides
+                                      // Row for medication name and time 
                                       Text(
                                         med.medicationName,
                                         style: AppTextStyles.bodySemibold
@@ -381,8 +381,8 @@ class HomeScreen extends StatelessWidget {
                                               "Not taken yet",
                                               style: AppTextStyles.caption
                                                   .copyWith(
-                                                    color: themeController
-                                                        .textSecondary,
+                                                    color: AppColors.darkTextSecondary,
+                                                    letterSpacing: -0.5,
                                                   ),
                                             ),
                                         ],

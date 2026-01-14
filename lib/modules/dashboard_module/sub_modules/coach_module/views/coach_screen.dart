@@ -78,7 +78,7 @@ class CoachScreen extends StatelessWidget {
                 pinned: true,
                 elevation: 0,
                 scrolledUnderElevation: 0,
-                toolbarHeight: 450.h,
+                toolbarHeight: 230.h,
                 bottom: PreferredSize(
                   preferredSize: Size.fromHeight(1),
                   child: Container(
@@ -117,7 +117,7 @@ class CoachScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 12.h),
                         SizedBox(
-                          height: 300.h,
+                          height: 100.h,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: cardTitles.length,

@@ -153,7 +153,6 @@ class AddMealDialog extends StatelessWidget {
                     onAddMeal(meal);
                     controller.clearFields(); // optional
                     Get.back();
-                    Get.delete<AddMealController>();
                   },
                   child: Text(
                     "Add",

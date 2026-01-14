@@ -180,37 +180,36 @@ class MoodTrackerScreen extends StatelessWidget {
                     SizedBox(height: 24.h),
 
                     // Save Button
-                   Obx(
-  () => SizedBox(
-    width: double.infinity,
-    height: 50.h,
-    child: ElevatedButton(
-      onPressed: moodTrackerCtrl.selectedMood.value == 0
-          ? null
-          : () async {
-              // Dismiss the keyboard
-              FocusScope.of(context).unfocus();
+                    Obx(
+                      () => SizedBox(
+                        width: double.infinity,
+                        height: 50.h,
+                        child: ElevatedButton(
+                          onPressed: moodTrackerCtrl.selectedMood.value == 0
+                              ? null
+                              : () async {
+                                  // Dismiss the keyboard
+                                  FocusScope.of(context).unfocus();
 
-              // Save mood
-              await moodTrackerCtrl.saveMood();
-            },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.darkPrimary,
-        foregroundColor: AppColors.darkText,
-        disabledBackgroundColor:
-            AppColors.darkPrimary.withOpacity(0.4),
-        disabledForegroundColor:
-            AppColors.darkPrimary.withOpacity(0.4),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14.r),
-        ),
-      ),
-      child: Text("Save Mood Entry"),
-    ),
-  ),
-),
-
+                                  // Save mood
+                                  await moodTrackerCtrl.saveMood();
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.darkPrimary,
+                            foregroundColor: AppColors.darkText,
+                            disabledBackgroundColor: AppColors.darkPrimary
+                                .withOpacity(0.4),
+                            disabledForegroundColor: AppColors.darkPrimary
+                                .withOpacity(0.4),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                          ),
+                          child: Text("Save Mood Entry"),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -238,7 +237,23 @@ class MoodTrackerScreen extends StatelessWidget {
                     } else if (difference == 1) {
                       title = "Yesterday";
                     } else {
-                      title = "${entry.timestamp.month}/${entry.timestamp.day}";
+                      final months = [
+                        'Jan',
+                        'Feb',
+                        'Mar',
+                        'Apr',
+                        'May',
+                        'Jun',
+                        'Jul',
+                        'Aug',
+                        'Sep',
+                        'Oct',
+                        'Nov',
+                        'Dec',
+                      ];
+
+                      title =
+                          " ${months[entry.timestamp.month - 1]} ${entry.timestamp.day}";
                     }
 
                     final emoji = () {

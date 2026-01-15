@@ -12,6 +12,10 @@ class PrescriptionTrackingModel {
   String? pharmacyAddress;
   String? additionalNotes;
 
+  // === New fields for reminders ===
+  String? reminderTime; // time for notification/reminder
+  String? createdTime;  // default: time medication was created
+
   PrescriptionTrackingModel({
     required this.medicationId,
     required this.medicationName,
@@ -25,6 +29,8 @@ class PrescriptionTrackingModel {
     this.pharmacyPhone,
     this.pharmacyAddress,
     this.additionalNotes,
+    this.reminderTime,
+    this.createdTime,
   });
 
   Map<String, dynamic> toMap() {
@@ -41,6 +47,8 @@ class PrescriptionTrackingModel {
       'pharmacyPhone': pharmacyPhone,
       'pharmacyAddress': pharmacyAddress,
       'additionalNotes': additionalNotes,
+      'reminderTime': reminderTime,
+      'createdTime': createdTime,
     };
   }
 
@@ -58,6 +66,8 @@ class PrescriptionTrackingModel {
       pharmacyPhone: map['pharmacyPhone'],
       pharmacyAddress: map['pharmacyAddress'],
       additionalNotes: map['additionalNotes'],
+      reminderTime: map['reminderTime'],
+      createdTime: map['createdTime'],
     );
   }
 }

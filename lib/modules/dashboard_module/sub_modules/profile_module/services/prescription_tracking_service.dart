@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_request_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 
@@ -80,6 +81,10 @@ class PrescriptionTrackingService {
           // If it exists, keep existing taken/not taken status
           final existing = trackingMap[medId];
 
+          // ✅ New: set reminderTime = existing or createdTime from prescription_requests
+          final createdTime = request.createdTime;
+          final reminderTime = existing?.reminderTime ?? createdTime;
+
           trackingMap[medId] = PrescriptionTrackingModel(
             medicationId: medId,
             medicationName: request.medicationName,
@@ -93,6 +98,8 @@ class PrescriptionTrackingService {
             additionalNotes: request.additionalNotes,
             status: existing?.status ?? 'not taken',
             lastTakenTime: existing?.lastTakenTime ?? '',
+            createdTime: createdTime,
+            reminderTime: reminderTime,
           );
         }
       }
@@ -132,6 +139,58 @@ class PrescriptionTrackingService {
     await docRef.set({
       'medications': {med.medicationId: med.toMap()},
     }, SetOptions(merge: true));
+  }
+
+  Future<void> updateReminderTime(
+    PrescriptionTrackingModel med,
+    TimeOfDay time,
+  ) async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+
+    final today = _getCurrentDate();
+    final docRef = _firestore
+        .collection('users')
+        .doc(user.uid)
+        .collection('prescription_tracking')
+        .doc(today);
+
+    // Save as "HH:mm" format
+    final timeStr =
+        '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+
+    med.reminderTime = timeStr;
+
+    await docRef.set({
+      'medications': {med.medicationId: med.toMap()},
+    }, SetOptions(merge: true));
+  }
+
+  /// Convert "HH:mm:ss" or "HH:mm" string to 12-hour format like "08:30 AM"
+  String formatTimeTo12Hour(String time) {
+    try {
+      final parts = time.split(':');
+      int hour = int.parse(parts[0]);
+      final minute = int.parse(parts[1]);
+      final period = hour >= 12 ? 'PM' : 'AM';
+      hour = hour % 12 == 0 ? 12 : hour % 12;
+      final minStr = minute.toString().padLeft(2, '0');
+      return '$hour:$minStr $period';
+    } catch (e) {
+      return time;
+    }
+  }
+
+  /// Convert string "HH:mm:ss" to TimeOfDay for showTimePicker
+  TimeOfDay parseTime(String time) {
+    try {
+      final parts = time.split(':');
+      final hour = int.parse(parts[0]);
+      final minute = int.parse(parts[1]);
+      return TimeOfDay(hour: hour, minute: minute);
+    } catch (e) {
+      return TimeOfDay.now();
+    }
   }
 
   String _getCurrentDate() {

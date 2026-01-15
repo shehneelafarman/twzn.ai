@@ -73,7 +73,7 @@ class NotificationsScreen extends StatelessWidget {
             IconToggleCard(
               icon: Icons.wb_sunny,
               title: 'Daily Check-in',
-              subtitle: 'Morning reminder to log your symptoms  and mood',
+              subtitle: 'Morning reminder to log your symptoms and mood',
               isToggled: true,
               onToggle: (value) {},
             ),

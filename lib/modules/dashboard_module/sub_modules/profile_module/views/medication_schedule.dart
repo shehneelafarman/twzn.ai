@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:watchapp/core/app_colors/app_colors.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/medication_reminder_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 import '../services/prescription_tracking_service.dart';
 
@@ -13,6 +14,9 @@ class MedicationSchedule extends StatelessWidget {
   final ThemeController themeController = Get.find();
   final PrescriptionTrackingService trackingService =
       PrescriptionTrackingService();
+  final MedicationReminderController reminderController = Get.put(
+    MedicationReminderController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -158,21 +162,8 @@ class MedicationSchedule extends StatelessWidget {
                                     color: themeController.primary,
                                   ),
                                   SizedBox(width: 6.w),
-                                  Text(
-                                    med.reminderTime != null &&
-                                            med.reminderTime!.isNotEmpty
-                                        ? trackingService.formatTimeTo12Hour(
-                                            med.reminderTime!,
-                                          )
-                                        : trackingService.formatTimeTo12Hour(
-                                            med.createdTime ?? '08:00',
-                                          ),
-                                    style: AppTextStyles.body.copyWith(
-                                      color: themeController.textSecondary,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6.w),
                                   GestureDetector(
+                                    // Icon and time picker
                                     onTap: () async {
                                       final initialTime = trackingService
                                           .parseTime(
@@ -181,18 +172,94 @@ class MedicationSchedule extends StatelessWidget {
                                                 '08:00',
                                           );
 
-                                      final TimeOfDay? pickedTime =
-                                          await showTimePicker(
+                                      final TimeOfDay?
+                                      pickedTime = await showTimePicker(
                                         context: context,
                                         initialTime: initialTime,
                                         builder: (context, child) {
-                                          // Force 12-hour clock
                                           return MediaQuery(
                                             data: MediaQuery.of(context)
                                                 .copyWith(
-                                              alwaysUse24HourFormat: false,
+                                                  alwaysUse24HourFormat: false,
+                                                ),
+                                            child: Theme(
+                                              data: Theme.of(context).copyWith(
+                                                timePickerTheme: TimePickerThemeData(
+                                                  backgroundColor: AppColors
+                                                      .darkTextSecondary,
+
+                                                  // Selected hour/minute circle
+                                                  hourMinuteColor: AppColors
+                                                      .lightPrimary
+                                                      .withOpacity(0.6),
+                                                  dayPeriodColor: AppColors
+                                                      .lightPrimary
+                                                      .withOpacity(0.6),
+
+                                                  // Hour & Minute text
+                                                  hourMinuteTextColor: AppColors
+                                                      .darkText, // unselected
+                                                  hourMinuteTextStyle:
+                                                      TextStyle(
+                                                        color: themeController
+                                                            .text, // selected
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 20.sp,
+                                                      ),
+
+                                                  // AM / PM
+                                                  dayPeriodTextColor:
+                                                      AppColors.darkText,
+                                                  dayPeriodTextStyle: TextStyle(
+                                                    color: AppColors.darkText,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+
+                                                  // "Select time" / "Enter time"
+                                                  helpTextStyle: TextStyle(
+                                                    color: AppColors.lightText,
+                                                    fontSize: 14.sp,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+
+                                                  // Clock hand & dial
+                                                  dialHandColor:
+                                                      AppColors.lightPrimary,
+                                                  dialBackgroundColor: AppColors
+                                                      .lightTextSecondary
+                                                      .withOpacity(0.4),
+                                                  entryModeIconColor:
+                                                      AppColors.lightPrimary,
+
+                                                  // Circle shape
+                                                  hourMinuteShape:
+                                                      RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              8,
+                                                            ),
+                                                      ),
+                                                ),
+
+                                                // OK / CANCEL buttons
+                                                textButtonTheme:
+                                                    TextButtonThemeData(
+                                                      style: TextButton.styleFrom(
+                                                        foregroundColor:
+                                                            AppColors
+                                                                .lightPrimary,
+                                                        textStyle:
+                                                            const TextStyle(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
+                                                      ),
+                                                    ),
+                                              ),
+                                              child: child!,
                                             ),
-                                            child: child!,
                                           );
                                         },
                                       );
@@ -200,15 +267,38 @@ class MedicationSchedule extends StatelessWidget {
                                       if (pickedTime != null) {
                                         await trackingService
                                             .updateReminderTime(
-                                          med,
-                                          pickedTime,
-                                        );
+                                              med,
+                                              pickedTime,
+                                            );
                                       }
                                     },
-                                    child: Icon(
-                                      Icons.edit,
-                                      size: 16,
-                                      color: themeController.primary,
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          med.reminderTime != null &&
+                                                  med.reminderTime!.isNotEmpty
+                                              ? trackingService
+                                                    .formatTimeTo12Hour(
+                                                      med.reminderTime!,
+                                                    )
+                                              : trackingService
+                                                    .formatTimeTo12Hour(
+                                                      med.createdTime ??
+                                                          '08:00',
+                                                    ),
+                                          style: AppTextStyles.body.copyWith(
+                                            color:
+                                                themeController.textSecondary,
+                                          ),
+                                        ),
+
+                                        SizedBox(width: 6.w),
+                                        Icon(
+                                          Icons.edit,
+                                          size: 16,
+                                          color: AppColors.darkPrimary,
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ],

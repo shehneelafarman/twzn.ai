@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:watchapp/core/services/notification_service.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_request_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 
@@ -119,6 +120,34 @@ class PrescriptionTrackingService {
     });
   }
 
+  Future<void> scheduleMedicationReminder(PrescriptionTrackingModel med) async {
+  if (med.reminderTime == null || med.reminderTime!.isEmpty) {
+    print("DEBUG: No reminderTime set for ${med.medicationName}");
+    return;
+  }
+
+  print("DEBUG: Scheduling notification for ${med.medicationName} at ${med.reminderTime}");
+
+  // Cancel previous notification if it exists
+  await NotificationService.cancel(med.medicationId.hashCode);
+
+  final parts = med.reminderTime!.split(':');
+  final hour = int.parse(parts[0]);
+  final minute = int.parse(parts[1]);
+
+  await NotificationService.scheduleDailyNotification(
+    id: med.medicationId.hashCode, // unique per medication
+    title: 'Time to take your medication',
+    body: 'It\'s time to take ${med.medicationName} at ${med.reminderTime}',
+    hour: hour,
+    minute: minute,
+  );
+
+  print("DEBUG: Notification scheduled for ${med.medicationName} at $hour:$minute");
+}
+
+
+
   /// Toggle status and update lastTakenTime
   Future<void> toggleStatus(PrescriptionTrackingModel med) async {
     final user = _auth.currentUser;
@@ -141,29 +170,50 @@ class PrescriptionTrackingService {
     }, SetOptions(merge: true));
   }
 
-  Future<void> updateReminderTime(
-    PrescriptionTrackingModel med,
-    TimeOfDay time,
-  ) async {
-    final user = _auth.currentUser;
-    if (user == null) return;
+Future<void> updateReminderTime(
+  PrescriptionTrackingModel med,
+  TimeOfDay time,
+) async {
+  final user = _auth.currentUser;
+  if (user == null) return;
 
-    final today = _getCurrentDate();
-    final docRef = _firestore
-        .collection('users')
-        .doc(user.uid)
-        .collection('prescription_tracking')
-        .doc(today);
+  final today = _getCurrentDate();
+  final docRef = _firestore
+      .collection('users')
+      .doc(user.uid)
+      .collection('prescription_tracking')
+      .doc(today);
 
-    // Save as "HH:mm" format
-    final timeStr =
-        '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+  final timeStr =
+      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 
-    med.reminderTime = timeStr;
+  med.reminderTime = timeStr;
 
-    await docRef.set({
-      'medications': {med.medicationId: med.toMap()},
-    }, SetOptions(merge: true));
+  await docRef.set({
+    'medications': {med.medicationId: med.toMap()},
+  }, SetOptions(merge: true));
+
+  // ✅ Schedule notification only once for this med
+  await scheduleMedicationReminder(med);
+}
+
+
+
+
+  // Helper function (time → DateTime)
+  DateTime buildTodayReminderDate(String time) {
+    final now = DateTime.now();
+    final parts = time.split(':');
+    final hour = int.parse(parts[0]);
+    final minute = int.parse(parts[1]);
+
+    DateTime scheduled = DateTime(now.year, now.month, now.day, hour, minute);
+
+    if (scheduled.isBefore(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
+    }
+
+    return scheduled;
   }
 
   /// Convert "HH:mm:ss" or "HH:mm" string to 12-hour format like "08:30 AM"

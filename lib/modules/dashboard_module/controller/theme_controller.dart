@@ -29,4 +29,5 @@ class ThemeController extends GetxController {
 
   Color get accent =>
       isDarkMode.value ? AppColors.darkAccent : AppColors.lightAccent;
+
 }

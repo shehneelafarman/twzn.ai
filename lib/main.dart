@@ -4,13 +4,22 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 import 'package:watchapp/core/bindings/initial_binding.dart';
 import 'package:watchapp/core/routes/routes.dart';
 import 'package:flutter/widgets.dart';
+import 'package:watchapp/core/services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+
+  tz.initializeTimeZones();
+  final location = tz.getLocation('Asia/Karachi'); // set your device timezone
+  tz.setLocalLocation(location);
+
+  await NotificationService.init();
   await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }

@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/route_manager.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/notification_settings_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/icon_toggle_card.dart';
 
 class NotificationsScreen extends StatelessWidget {
   NotificationsScreen({super.key});
 
   final ThemeController themeController = Get.find();
+  final NotificationSettingsController settingsController = Get.put(NotificationSettingsController());
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +65,17 @@ class NotificationsScreen extends StatelessWidget {
               style: AppTextStyles.title.copyWith(color: themeController.text),
             ),
             SizedBox(height: 24.h),
-            IconToggleCard(
-              icon: FontAwesomeIcons.capsules,
-              title: 'Medication Reminders',
-              subtitle: 'Get notified when it\'s time to take your medicine',
-              isToggled: true,
-              onToggle: (value) {},
-            ),
+             // ✅ Medication Reminders Toggle
+           Obx(() => IconToggleCard(
+  icon: FontAwesomeIcons.capsules,
+  title: 'Medication Reminders',
+  subtitle: 'Get notified when it\'s time to take your medicine',
+  isToggled: settingsController.medicationRemindersEnabled.value,
+  onToggle: (value) {
+    settingsController.toggleMedicationReminders(value);
+  },
+)),
+
             SizedBox(height: 5.h),
             IconToggleCard(
               icon: Icons.wb_sunny,

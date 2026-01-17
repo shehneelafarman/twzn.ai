@@ -1,5 +1,4 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
@@ -7,15 +6,14 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   static Future<void> init() async {
-    tz.initializeTimeZones();
+    const androidSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
     const initSettings = InitializationSettings(android: androidSettings);
 
     await _plugin.initialize(initSettings);
   }
 
-  /// Schedule a daily notification at the given TimeOfDay
   static Future<void> scheduleDailyNotification({
     required int id,
     required String title,
@@ -24,6 +22,7 @@ class NotificationService {
     required int minute,
   }) async {
     final now = tz.TZDateTime.now(tz.local);
+
     tz.TZDateTime scheduledDate = tz.TZDateTime(
       tz.local,
       now.year,
@@ -33,7 +32,6 @@ class NotificationService {
       minute,
     );
 
-    // If the scheduled time is before now, schedule for the next day
     if (scheduledDate.isBefore(now)) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
     }
@@ -50,7 +48,6 @@ class NotificationService {
 
     const details = NotificationDetails(android: androidDetails);
 
-    // Schedule repeating daily notification
     await _plugin.zonedSchedule(
       id,
       title,
@@ -58,42 +55,61 @@ class NotificationService {
       scheduledDate,
       details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time, // daily repeat
+      matchDateTimeComponents: DateTimeComponents.time,
     );
 
-    print("Scheduled daily notification at ${hour.toString().padLeft(2,'0')}:${minute.toString().padLeft(2,'0')}");
+    print("DEBUG: Scheduled $id at $hour:$minute");
   }
 
-  static Future<void> showImmediateNotification({
-  required int id,
-  required String title,
-  required String body,
-}) async {
-  const androidDetails = AndroidNotificationDetails(
-    'medication_channel',
-    'Medication Reminders',
-    channelDescription: 'Medication reminder notifications',
-    importance: Importance.max,
-    priority: Priority.high,
-    playSound: true,
-    enableVibration: true,
-  );
-
-  const details = NotificationDetails(android: androidDetails);
-
-  await _plugin.show(
-    id,
-    title,
-    body,
-    details,
-  );
-
-  print("DEBUG: Immediate notification shown: $title");
-}
-
-
-  /// Cancel a scheduled notification
   static Future<void> cancel(int id) async {
     await _plugin.cancel(id);
   }
+
+  static Future<void> cancelAll() async {
+    await _plugin.cancelAll();
+  }
+
+
+
+ static Future<void> showImmediateNotification({
+    required int id,
+    required String title,
+    required String body,
+  }) async {
+    try {
+      // ✅ Check if notifications are allowed
+      final androidPlugin = _plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+
+      final isAllowed = await androidPlugin?.areNotificationsEnabled() ?? true;
+
+      if (!isAllowed) {
+        print(
+            "DEBUG: Notifications are disabled by the user. Skipping notification.");
+        return;
+      }
+
+      const androidDetails = AndroidNotificationDetails(
+        'medication_channel',
+        'Medication Reminders',
+        channelDescription: 'Reminders to take medications',
+        importance: Importance.max,
+        priority: Priority.high,
+      );
+
+      const notificationDetails = NotificationDetails(android: androidDetails);
+
+      await _plugin.show(
+        id,
+        title,
+        body,
+        notificationDetails,
+      );
+    } catch (e) {
+      print("ERROR: Failed to show notification: $e");
+    }
+  }
+
+
 }

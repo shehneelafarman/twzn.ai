@@ -1,7 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:watchapp/core/services/notification_service.dart';
+import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/notification_settings_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_request_model.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/models/prescription_tracking_Model.dart';
 
@@ -120,31 +123,25 @@ class PrescriptionTrackingService {
     });
   }
 
-  Future<void> scheduleMedicationReminder(PrescriptionTrackingModel med) async {
-  if (med.reminderTime == null || med.reminderTime!.isEmpty) {
-    print("DEBUG: No reminderTime set for ${med.medicationName}");
-    return;
-  }
-
-  print("DEBUG: Scheduling notification for ${med.medicationName} at ${med.reminderTime}");
-
-  // Cancel previous notification if it exists
-  await NotificationService.cancel(med.medicationId.hashCode);
+Future<void> scheduleMedicationReminder(
+  PrescriptionTrackingModel med,
+) async {
+  if (med.reminderTime == null || med.reminderTime!.isEmpty) return;
 
   final parts = med.reminderTime!.split(':');
   final hour = int.parse(parts[0]);
   final minute = int.parse(parts[1]);
 
   await NotificationService.scheduleDailyNotification(
-    id: med.medicationId.hashCode, // unique per medication
+    id: med.medicationId.hashCode,
     title: 'Time to take your medication',
-    body: 'It\'s time to take ${med.medicationName} at ${med.reminderTime}',
+    body: 'It\'s time to take ${med.medicationName}',
     hour: hour,
     minute: minute,
   );
-
-  print("DEBUG: Notification scheduled for ${med.medicationName} at $hour:$minute");
 }
+
+
 
 
 
@@ -189,13 +186,22 @@ Future<void> updateReminderTime(
 
   med.reminderTime = timeStr;
 
+  // Update Firestore
   await docRef.set({
     'medications': {med.medicationId: med.toMap()},
   }, SetOptions(merge: true));
 
-  // ✅ Schedule notification only once for this med
+  // ✅ Always schedule the notification
   await scheduleMedicationReminder(med);
+
+  // ✅ Notify NotificationSettingsController if toggle is ON
+  final notificationController = Get.find<NotificationSettingsController>();
+  if (notificationController.medicationRemindersEnabled.value) {
+    notificationController.rescheduleSingle(med);
+  }
 }
+
+
 
 
 

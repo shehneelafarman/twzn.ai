@@ -16,6 +16,7 @@
 import Flutter
 import UIKit
 import BackgroundTasks   // <-- IMPORTANT
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -24,6 +25,11 @@ import BackgroundTasks   // <-- IMPORTANT
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+
+    // Allow local notifications to be displayed while the app is in foreground.
+    if #available(iOS 10.0, *) {
+        UNUserNotificationCenter.current().delegate = self
+    }
     
     // REGISTER BACKGROUND TASKS (with error handling)
     do {

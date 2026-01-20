@@ -191,13 +191,19 @@ Future<void> updateReminderTime(
     'medications': {med.medicationId: med.toMap()},
   }, SetOptions(merge: true));
 
-  // ✅ Always schedule the notification
-  await scheduleMedicationReminder(med);
-
-  // ✅ Notify NotificationSettingsController if toggle is ON
-  final notificationController = Get.find<NotificationSettingsController>();
-  if (notificationController.medicationRemindersEnabled.value) {
-    notificationController.rescheduleSingle(med);
+  // Schedule/cancel exactly once (avoid double/triple scheduling)
+  if (Get.isRegistered<NotificationSettingsController>()) {
+    final notificationController = Get.find<NotificationSettingsController>();
+    if (notificationController.medicationRemindersEnabled.value) {
+      // This cancels the previous and schedules the new one
+      notificationController.rescheduleSingle(med);
+    } else {
+      // Toggle is OFF => ensure any scheduled notification is cancelled
+      await NotificationService.cancel(med.medicationId.hashCode);
+    }
+  } else {
+    // Fallback: if settings controller isn't registered, just schedule it.
+    await scheduleMedicationReminder(med);
   }
 }
 

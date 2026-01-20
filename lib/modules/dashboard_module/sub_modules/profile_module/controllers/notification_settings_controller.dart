@@ -12,7 +12,7 @@ class NotificationSettingsController extends GetxController {
   final box = GetStorage();
   var medicationRemindersEnabled = true.obs;
 
-  final MedicationReminderController reminderController = Get.put(MedicationReminderController());
+  final MedicationReminderController reminderController = Get.find<MedicationReminderController>();
 
   @override
   void onInit() {

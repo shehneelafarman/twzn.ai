@@ -5,6 +5,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/route_manager.dart';
 import 'package:watchapp/core/app_text/app_text_styles.dart';
+import 'package:watchapp/core/services/notification_service.dart';
 import 'package:watchapp/modules/dashboard_module/controller/theme_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/controllers/notification_settings_controller.dart';
 import 'package:watchapp/modules/dashboard_module/sub_modules/profile_module/widgets/icon_toggle_card.dart';
@@ -13,7 +14,8 @@ class NotificationsScreen extends StatelessWidget {
   NotificationsScreen({super.key});
 
   final ThemeController themeController = Get.find();
-  final NotificationSettingsController settingsController = Get.put(NotificationSettingsController());
+  final NotificationSettingsController settingsController =
+      Get.find<NotificationSettingsController>();
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +106,22 @@ class NotificationsScreen extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () async {
+                  // Immediate (foreground) test
+                  await NotificationService.showImmediateNotification(
+                    id: DateTime.now().millisecondsSinceEpoch.remainder(1000000),
+                    title: 'Test Notification',
+                    body: 'If you see this, local notifications work on this device.',
+                  );
+
+                  // Scheduled (background) test in 10 seconds
+                  await NotificationService.scheduleTestInSeconds(
+                    id: DateTime.now().millisecondsSinceEpoch.remainder(1000000) + 1,
+                    title: 'Scheduled Test (10s)',
+                    body: 'This should appear ~10 seconds after tapping.',
+                    secondsFromNow: 10,
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: themeController.surface,
                   foregroundColor: themeController.text,

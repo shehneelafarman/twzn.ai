@@ -180,7 +180,8 @@ class MedicationSchedule extends StatelessWidget {
                                           return MediaQuery(
                                             data: MediaQuery.of(context)
                                                 .copyWith(
-                                                  alwaysUse24HourFormat: false,
+                                                  // Avoid AM/PM confusion; store reminderTime in 24h ("HH:mm")
+                                                  alwaysUse24HourFormat: true,
                                                 ),
                                             child: Theme(
                                               data: Theme.of(context).copyWith(

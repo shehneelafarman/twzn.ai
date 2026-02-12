@@ -67,16 +67,18 @@ class NotificationsScreen extends StatelessWidget {
               style: AppTextStyles.title.copyWith(color: themeController.text),
             ),
             SizedBox(height: 24.h),
-             // ✅ Medication Reminders Toggle
-           Obx(() => IconToggleCard(
-  icon: FontAwesomeIcons.capsules,
-  title: 'Medication Reminders',
-  subtitle: 'Get notified when it\'s time to take your medicine',
-  isToggled: settingsController.medicationRemindersEnabled.value,
-  onToggle: (value) {
-    settingsController.toggleMedicationReminders(value);
-  },
-)),
+            // ✅ Medication Reminders Toggle
+            Obx(
+              () => IconToggleCard(
+                icon: FontAwesomeIcons.capsules,
+                title: 'Medication Reminders',
+                subtitle: 'Get notified when it\'s time to take your medicine',
+                isToggled: settingsController.medicationRemindersEnabled.value,
+                onToggle: (value) {
+                  settingsController.toggleMedicationReminders(value);
+                },
+              ),
+            ),
 
             SizedBox(height: 5.h),
             IconToggleCard(
@@ -109,14 +111,21 @@ class NotificationsScreen extends StatelessWidget {
                 onPressed: () async {
                   // Immediate (foreground) test
                   await NotificationService.showImmediateNotification(
-                    id: DateTime.now().millisecondsSinceEpoch.remainder(1000000),
+                    id: DateTime.now().millisecondsSinceEpoch.remainder(
+                      1000000,
+                    ),
                     title: 'Test Notification',
-                    body: 'If you see this, local notifications work on this device.',
+                    body:
+                        'If you see this, local notifications work on this device.',
                   );
 
                   // Scheduled (background) test in 10 seconds
                   await NotificationService.scheduleTestInSeconds(
-                    id: DateTime.now().millisecondsSinceEpoch.remainder(1000000) + 1,
+                    id:
+                        DateTime.now().millisecondsSinceEpoch.remainder(
+                          1000000,
+                        ) +
+                        1,
                     title: 'Scheduled Test (10s)',
                     body: 'This should appear ~10 seconds after tapping.',
                     secondsFromNow: 10,
